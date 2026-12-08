@@ -218,7 +218,7 @@ window.Hall = (() => {
       const zs = (it.z - cz) * s;                 // distance in front of the eye (negative = ahead)
       const near = zs + it.half * s;              // nearest edge
       if (near > (it.solid ? 860 : 640)) { set(it, "hidden", "0"); continue; }
-      const far = clamp(1 - (-zs - 1500) / 2100);  // fog into the dark
+      const far = clamp(1 - (-zs - 1300) / 1600);  // fog into the dark (also keeps the surface count low)
       const close = it.solid ? 1 : 1 - smooth(clamp((near - it.fadeAt) / 280));
       const op = far * close;
       if (op < 0.01) { set(it, "hidden", "0"); continue; }

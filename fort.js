@@ -67,8 +67,10 @@
   /* ---------- camera keys for the current screen shape ---------- */
   let keys = [];
   let aspect = 1.6;
+  let stageW = 1, stageH = 1;
   function buildKeys() {
-    aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
+    stageW = stage.clientWidth; stageH = stage.clientHeight;
+    aspect = stageW / Math.max(1, stageH);
     keys = TIMELINE.map(([p, name, drift]) => {
       const poi = POI[name];
       const z = poi.wide && aspect < 0.8 ? 0.8 : poi.z;
@@ -127,13 +129,41 @@
     el.style.setProperty(prop, value);
   }
 
+  /* Each layer's visible box (in drawing units) for a camera position. */
+  function boxFor(L, cam) {
+    const w = Math.exp(L.k * cam.lw + (1 - L.k) * Math.log(W0));
+    const h = w / aspect;
+    return { x: cam.x - w / 2, y: cam.y - h / 2, w, h };
+  }
+
+  /* The dive through the gate. Repainting the SVG at 40x zoom every frame is what
+     made it stutter, so from the gate onward the drawing is frozen at the gate view
+     and the zoom is done as a GPU transform (compositor-only, no repaint). The lit
+     archway is a soft gradient, so it stays clean as it scales up. */
+  const DIVE_FROM = 0.88;
+  let diving = false;
+
   function renderOutside(p) {
     const cam = cameraAt(p);
+    const nowDiving = p > DIVE_FROM;
+    if (nowDiving !== diving) {
+      diving = nowDiving;
+      layers.forEach(L => { L.last = ""; L.tf = ""; });
+      if (!diving) layers.forEach(L => (L.el.style.transform = ""));
+    }
+    stage.classList.toggle("near-gate", p > DIVE_FROM - 0.04); // promote layers while the camera is still
+    const frozen = diving ? cameraAt(DIVE_FROM) : null;
     for (const L of layers) {
-      const w = Math.exp(L.k * cam.lw + (1 - L.k) * Math.log(W0));
-      const h = w / aspect;
-      const vb = `${(cam.x - w / 2).toFixed(2)} ${(cam.y - h / 2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`;
+      const b = boxFor(L, diving ? frozen : cam);
+      const vb = `${b.x.toFixed(2)} ${b.y.toFixed(2)} ${b.w.toFixed(2)} ${b.h.toFixed(2)}`;
       if (vb !== L.last) { L.el.setAttribute("viewBox", vb); L.last = vb; }
+      if (diving) {
+        const n = boxFor(L, cam);
+        const a = b.w / n.w;                                 // zoom factor relative to the frozen view
+        const tx = (b.x - n.x) / n.w * stageW, ty = (b.y - n.y) / n.h * stageH;
+        const tf = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${a.toFixed(4)})`;
+        if (tf !== L.tf) { L.el.style.transform = tf; L.tf = tf; }
+      }
     }
 
     // captions switch on/off at their stop; CSS plays the full entrance/exit
@@ -160,8 +190,6 @@
     const inside = clamp((p - FORT_END) / (1 - FORT_END));
     stage.classList.toggle("inside", inside > 0.08);   // stop drawing the outside once we're in
     if (inside <= 0.08) renderOutside(outside);
-    if (outside > 0.8) Hall && Hall.prewarm();      // get the hall ready before we walk in
-    else if (outside < 0.6) Hall && Hall.cool();
     Hall && Hall.render(inside);
   }
 

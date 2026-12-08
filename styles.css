@@ -101,10 +101,9 @@ em { font-style: italic; color: var(--gold); }
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to top, rgba(10,7,5,.7), rgba(10,7,5,0) 46%);
 }
-.lamp { animation: flicker 5s ease-in-out infinite; }
-.lamp:nth-child(2n) { animation-duration: 6.5s; animation-delay: -2s; }
-.lamp:nth-child(3n) { animation-duration: 4.2s; animation-delay: -1s; }
-@keyframes flicker { 0%, 100% { opacity: .75; } 40% { opacity: .5; } 55% { opacity: .82; } 70% { opacity: .6; } }
+.lamp { opacity: .72; }  /* static: animating inside the SVG forced a repaint every frame */
+.fort-layer { transform-origin: 0 0; }
+.fort-stage.near-gate .fort-layer { will-change: transform; }
 
 .hero-inner {
   position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter);
@@ -181,7 +180,7 @@ em { font-style: italic; color: var(--gold); }
 .fort-cue span { width: 1px; height: 44px; background: linear-gradient(var(--gold), transparent); animation: cue 2.2s var(--ease) infinite; transform-origin: top; }
 @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { opacity: 0; } }
 
-.fort-fade { position: absolute; inset: 0; z-index: 3; background: radial-gradient(ellipse at 50% 55%, #f3c06a, #c9772e 75%); opacity: 0; pointer-events: none; }
+.fort-fade { position: absolute; inset: 0; z-index: 3; will-change: opacity; background: radial-gradient(ellipse at 50% 55%, #f3c06a, #c9772e 75%); opacity: 0; pointer-events: none; }
 .fort-stage.inside .fort-layer, .fort-stage.inside .fort-scrim, .fort-stage.inside .fort-intro,
 .fort-stage.inside .fort-beat, .fort-stage.inside .fort-chapters, .fort-stage.inside .fort-cue { visibility: hidden !important; }
 
@@ -433,7 +432,7 @@ em { font-style: italic; color: var(--gold); }
 .hp-price { font-family: var(--inscription); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-dim); transition: color .3s; }
 .hall-pick:hover .hp-price { color: var(--gold); }
 .hall-bay { font-family: var(--inscription); font-size: 11px; letter-spacing: .2em; color: var(--ink-dim); padding-bottom: 16px; }
-.hall-amber { position: absolute; z-index: 2; inset: 0; background: radial-gradient(ellipse at 50% 55%, #f3c06a, #c9772e 75%); pointer-events: none; }
+.hall-amber { position: absolute; z-index: 2; will-change: opacity; inset: 0; background: radial-gradient(ellipse at 50% 55%, #f3c06a, #c9772e 75%); pointer-events: none; }
 
 /* ---------- FOOTER: the doors close ---------- */
 .door-run { --section-bg: var(--fort); position: relative; height: 210svh; background: var(--fort); }
