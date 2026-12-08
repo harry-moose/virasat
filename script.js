@@ -142,7 +142,11 @@ const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICompone
 const grid = document.getElementById("product-grid");
 grid.innerHTML = PRODUCTS.map((p, i) => `
   <button class="card reveal" data-cat="${p.category}" data-index="${i}" aria-label="View ${p.name}">
-    <div class="card-art"><span class="card-tag">${CATEGORY_LABEL[p.category]}</span>${productVisual(p)}</div>
+    <div class="card-art">
+      ${productVisual(p)}
+      <svg class="arch-line" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M0 125V48C0 22 32 10 50 0C68 10 100 22 100 48V125" vector-effect="non-scaling-stroke"/></svg>
+      <span class="card-tag">${CATEGORY_LABEL[p.category]}</span>
+    </div>
     <div class="card-info">
       <div><div class="card-name">${p.name}</div><div class="card-pa">${p.pa}</div></div>
       <div class="card-price">${rupee(p.price)}</div>
