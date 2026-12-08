@@ -2,9 +2,8 @@
    VIRASAT — the journey
    One continuous camera move driven by the scroll.
 
-   Part 1 (outside): the wide fort at dusk → the chhatri → the Virasat
-   plaque → the jharokha → the gate → through the lit archway.
-   Part 2 (inside): the hall with the shirts on mannequins (hall.js).
+   The wide fort at dusk → the chhatri → the Virasat plaque → the
+   jharokha → the gate → through the lit archway into the collection.
 
    Outside, the camera is each layer's SVG viewBox (crisp at any zoom);
    the far layers zoom a little less, for gentle depth. Scroll is
@@ -22,8 +21,6 @@
   const chapters = [...chapterNav.querySelectorAll("button")];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const W0 = 1440;
-  const FORT_END = 0.42;    // share of the scroll spent outside; the rest is the hall
-  const Hall = window.Hall;
 
   /* Points of interest, in the drawing's units (1440 × 900).
      fit: "cover" fills the screen, "mix" keeps the subject in frame on phones too.
@@ -185,13 +182,7 @@
     put(chapterNav, "opacity", (clamp((p - 0.08) / 0.05) * (1 - clamp((p - 0.9) / 0.04))).toFixed(3));
   }
 
-  function render(p) {
-    const outside = clamp(p / FORT_END);
-    const inside = clamp((p - FORT_END) / (1 - FORT_END));
-    stage.classList.toggle("inside", inside > 0.08);   // stop drawing the outside once we're in
-    if (inside <= 0.08) renderOutside(outside);
-    Hall && Hall.render(inside);
-  }
+  const render = renderOutside;
 
   /* ---------- scroll → progress, smoothed ---------- */
   let cur = 0, target = 0, last = 0, raf = 0, first = true;
@@ -217,18 +208,16 @@
 
   chapters.forEach(c => c.addEventListener("click", () => {
     const span = run.offsetHeight - stage.clientHeight;
-    window.scrollTo({ top: run.offsetTop + Number(c.dataset.go) * FORT_END * span, behavior: "smooth" });
+    window.scrollTo({ top: run.offsetTop + Number(c.dataset.go) * span, behavior: "smooth" });
   }));
 
   function setup() {
     run.classList.toggle("still", reduce.matches);
     buildKeys();
-    Hall && Hall.resize();
     layers.forEach(L => (L.last = ""));
     if (reduce.matches) { render(0); return; }
     wake();
   }
-  Hall && Hall.build();
   window.addEventListener("scroll", wake, { passive: true });
   window.addEventListener("resize", setup);
   reduce.addEventListener("change", setup);
