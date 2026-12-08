@@ -52,6 +52,7 @@ window.Hall = (() => {
     el.className = cls;
     Object.assign(el.style, { width: w + "px", height: h + "px", marginLeft: -w / 2 + "px", marginTop: -h / 2 + "px" });
     if (html) el.innerHTML = html;
+    el.style.zIndex = (cls.startsWith("hall-floor") || cls.startsWith("hall-ceil") || cls.startsWith("hall-wall") ? 0 : 2) * 10000 + 6000 + Math.round(z);
     world.appendChild(el);
     const it = { el, x, y, z, rot, layer: 2, half: 0, solid: false, fadeAt: 330, vis: "", op: "", tf: "", zi: -1 };
     items.push(it);
@@ -180,12 +181,35 @@ window.Hall = (() => {
     if (it.op !== op) { it.el.style.opacity = op; it.op = op; }
   };
 
+  /* Draw the hall once, invisibly, just before the gate — so the first steps
+     inside don't stutter while the browser prepares every surface. */
+  let warmed = false;
+  function prewarm() {
+    if (!ready || warmed || shown) return;
+    warmed = true;
+    Object.assign(hall.style, { opacity: "0.01", visibility: "visible", pointerEvents: "none" });
+    draw(0);
+  }
+  function cool() {
+    if (!warmed || shown) return;
+    warmed = false;
+    hall.style.visibility = "hidden";
+  }
+
   function render(p) {
     if (!ready) return;
     const on = p > 0;
-    if (on !== shown) { hall.style.visibility = on ? "visible" : "hidden"; shown = on; }
+    if (on !== shown) {
+      hall.style.visibility = on || warmed ? "visible" : "hidden";
+      hall.style.opacity = on ? "1" : warmed ? "0.01" : "1";
+      hall.style.pointerEvents = on ? "auto" : "none";
+      shown = on;
+    }
     if (!on) return;
+    draw(p);
+  }
 
+  function draw(p) {
     const cz = cameraZ(p);
     const sway = Math.sin(cz / 700) * 14;
     const bob = Math.sin(cz / 330) * 3;
@@ -203,8 +227,6 @@ window.Hall = (() => {
       const tf = `perspective(900px) scale3d(${s}, ${s}, ${s}) translate3d(${(it.x - sway).toFixed(1)}px, ${(it.y + bob).toFixed(1)}px, ${(it.z - cz).toFixed(1)}px) ${it.rot}`;
       if (tf !== it.tf) { it.el.style.transform = tf; it.tf = tf; }
       // …and is stacked by distance: floor/walls, then light pools, then standing things
-      const zi = it.layer * 10000 + 5000 + Math.round(zs);
-      if (zi !== it.zi) { it.el.style.zIndex = zi; it.zi = zi; }
     }
 
     amber.style.opacity = (1 - smooth(clamp(p / 0.07))).toFixed(3);
@@ -221,5 +243,5 @@ window.Hall = (() => {
     });
   }
 
-  return { build, resize, render };
+  return { build, resize, render, prewarm, cool };
 })();

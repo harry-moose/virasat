@@ -52,9 +52,7 @@ em { font-style: italic; color: var(--gold); }
   transition: background .4s var(--ease), padding .4s var(--ease);
 }
 .nav.scrolled {
-  background: rgba(16, 12, 8, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(16, 12, 8, 0.94);   /* solid, no backdrop blur: keeps scrolling smooth */
   padding-block: 14px;
   border-bottom: 1px solid var(--gold-soft);
 }
@@ -128,20 +126,34 @@ em { font-style: italic; color: var(--gold); }
 
 .fort-beat {
   position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter);
-  bottom: clamp(56px, 13svh, 130px); max-width: 560px;
-  opacity: 0; visibility: hidden; pointer-events: none;
+  bottom: clamp(56px, 13svh, 130px); max-width: 560px; pointer-events: none;
 }
 .fort-label {
   font-family: var(--inscription); font-size: 12px; letter-spacing: .26em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 18px; opacity: 0;
+  color: var(--gold); margin-bottom: 18px;
 }
+/* Captions play their whole entrance once you reach a stop (time-based, so they
+   always finish sharp — never left half-blurred when you stop scrolling). */
+.fort-label, .fort-beat .w {
+  opacity: 0; filter: blur(8px); transform: translate3d(0, .35em, 0);
+  transition: opacity .45s ease, filter .45s ease, transform .45s ease;
+}
+.fort-beat .w { display: inline-block; }
+.fort-beat.on .fort-label, .fort-beat.on .w {
+  opacity: 1; filter: blur(0); transform: none;
+  transition: opacity 1s var(--ease), filter 1s var(--ease), transform 1.1s var(--ease);
+  transition-delay: calc(var(--i, 0) * 55ms + 80ms);
+}
+.fort-beat.on .fort-label { transition-delay: 0s; }
+.fort-intro { transition: opacity .7s ease, filter .7s ease, transform .7s ease, visibility 0s 0s; }
+.fort-intro.off { opacity: 0; filter: blur(8px); transform: translate3d(0, -14px, 0); visibility: hidden; pointer-events: none;
+  transition: opacity .6s ease, filter .6s ease, transform .6s ease, visibility 0s .6s; }
 .fort-label .pa { font-family: var(--pa); letter-spacing: 0; text-transform: none; font-size: 15px; margin-right: 12px; }
 .fort-beat h2 {
   font-family: var(--serif); font-weight: 300; font-size: clamp(38px, 5.4vw, 76px);
   line-height: 1.02; letter-spacing: -.02em; text-shadow: 0 4px 40px rgba(0,0,0,.6);
 }
 .fort-beat h2 + p { margin-top: 18px; max-width: 420px; color: var(--ink-dim); font-size: 16px; }
-.fort-beat .w { display: inline-block; opacity: 0; transform-origin: 50% 100%; }
 .fort-beat.top { top: clamp(100px, 17svh, 170px); bottom: auto; }
 
 .fort-chapters {
@@ -357,7 +369,7 @@ em { font-style: italic; color: var(--gold); }
   background: radial-gradient(ellipse 70% 55% at 50% 42%, #2a1a0f, #0b0806 78%);
 }
 .hall-world { position: absolute; z-index: 0; left: 50%; top: 44%; width: 0; height: 0; }  /* the eye: vanishing point */
-.hall-world > div { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; backface-visibility: hidden; }
+.hall-world > div { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform, opacity; }
 .hall-floor {
   background:
     linear-gradient(90deg, transparent 500px, #c99a45 500px 506px, #561a17 506px 1014px, #c99a45 1014px 1020px, transparent 1020px),
@@ -385,8 +397,7 @@ em { font-style: italic; color: var(--gold); }
 .hall-pool { background: radial-gradient(ellipse at center, rgba(243,192,106,.32), transparent 65%); }
 .hall-halo { background: radial-gradient(ellipse 50% 45% at 50% 45%, rgba(243,192,106,.22), transparent 70%); }
 .hall-mq { cursor: pointer; }
-.hall-mq .mq-art { width: 100%; height: 100%; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); transition: filter .4s; }
-.hall-mq:hover .mq-art { filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)) brightness(1.12); }
+.hall-mq .mq-art { width: 100%; height: 100%; display: block; }
 .mq-plate {
   position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: 200px;
   display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;

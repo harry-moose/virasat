@@ -52,7 +52,6 @@
   const clamp = (v, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v);
   const smoother = u => u * u * u * (u * (u * 6 - 15) + 10);
   const smooth = u => u * u * (3 - 2 * u);
-  const easeOutQuart = u => 1 - Math.pow(1 - u, 4);
 
   /* ---------- stars, once ---------- */
   const stars = run.querySelector("#stars");
@@ -108,13 +107,15 @@
   /* ---------- captions: words flip up out of focus, leave by going soft ---------- */
   function splitWords(el) {
     el.innerHTML = el.textContent.trim().split(/\s+/)
-      .map(w => `<span class="w">${w}</span>`).join(" ");
+      .map((w, i) => `<span class="w" style="--i:${i + wordIndex++}">${w}</span>`).join(" ");
   }
+  let wordIndex = 0;
   const beats = [...stage.querySelectorAll(".fort-intro, .fort-beat")].map(el => {
+    wordIndex = 0;
     el.querySelectorAll("[data-split]").forEach(splitWords);
     const [a, b] = el.dataset.in.split(",").map(Number);
     const [c, d] = el.dataset.out.split(",").map(Number);
-    return { el, a, b, c, d, label: el.querySelector(".fort-label"), words: [...el.querySelectorAll(".w")] };
+    return { el, a, c, intro: el.classList.contains("fort-intro"), state: null };
   });
 
   const cache = new WeakMap();
@@ -135,30 +136,13 @@
       if (vb !== L.last) { L.el.setAttribute("viewBox", vb); L.last = vb; }
     }
 
+    // captions switch on/off at their stop; CSS plays the full entrance/exit
     for (const b of beats) {
-      const span = b.b - b.a;
-      let shown = 0;
-      if (b.label) {
-        const e = easeOutQuart(clamp((p - b.a) / span));
-        shown = Math.max(shown, e);
-        put(b.label, "opacity", e.toFixed(3));
-        put(b.label, "letter-spacing", `${(0.26 + 0.3 * (1 - e)).toFixed(3)}em`);
+      const on = b.intro ? p < b.c : p >= b.a && p < b.c;
+      if (on !== b.state) {
+        b.state = on;
+        b.el.classList.toggle(b.intro ? "off" : "on", b.intro ? !on : on);
       }
-      b.words.forEach((w, i) => {
-        const e = easeOutQuart(clamp((p - b.a - 0.012 - i * 0.0035) / span));
-        shown = Math.max(shown, e);
-        const inv = 1 - e;
-        put(w, "opacity", Math.pow(e, 1.25).toFixed(3));
-        put(w, "transform", inv < 0.001 ? "none" : `translate3d(0, ${(0.3 * inv).toFixed(3)}em, 0)`);
-        put(w, "filter", inv * 10 < 0.05 ? "none" : `blur(${(inv * 10).toFixed(2)}px)`);
-      });
-      if (!b.label && !b.words.length) shown = 1;
-      const x = smooth(clamp((p - b.c) / (b.d - b.c)));
-      const op = 1 - x;
-      put(b.el, "opacity", op.toFixed(3));
-      put(b.el, "filter", x < 0.02 || op < 0.01 ? "none" : `blur(${(x * 8).toFixed(2)}px)`);
-      put(b.el, "transform", x < 0.001 ? "none" : `translate3d(0, ${(-x * 12).toFixed(2)}px, 0)`);
-      put(b.el, "visibility", op < 0.003 || shown < 0.003 ? "hidden" : "visible");
     }
 
     put(doors, "opacity", (1 - smooth(clamp((p - 0.885) / 0.05))).toFixed(3)); // the doors open into light
@@ -176,12 +160,14 @@
     const inside = clamp((p - FORT_END) / (1 - FORT_END));
     stage.classList.toggle("inside", inside > 0.08);   // stop drawing the outside once we're in
     if (inside <= 0.08) renderOutside(outside);
+    if (outside > 0.8) Hall && Hall.prewarm();      // get the hall ready before we walk in
+    else if (outside < 0.6) Hall && Hall.cool();
     Hall && Hall.render(inside);
   }
 
   /* ---------- scroll → progress, smoothed ---------- */
   let cur = 0, target = 0, last = 0, raf = 0, first = true;
-  const TAU = 0.18;
+  const TAU = 0.22;
   function readTarget() {
     const r = run.getBoundingClientRect();
     const span = Math.max(1, r.height - stage.clientHeight);
