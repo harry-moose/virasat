@@ -95,46 +95,85 @@ em { font-style: italic; color: var(--gold); }
 .btn-ghost { border: 1px solid rgba(201,154,69,.45); color: var(--ink); }
 .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
-/* ---------- HERO (fort at dusk) ---------- */
-.hero {
-  position: relative; min-height: 100svh;
-  display: flex; align-items: flex-start;
-  padding: clamp(120px, 20vh, 200px) var(--gutter) 0;
-  overflow: hidden;
-  background:
-    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,240,210,.7), transparent),
-    radial-gradient(1px 1px at 28% 9%, rgba(255,240,210,.6), transparent),
-    radial-gradient(1.5px 1.5px at 44% 22%, rgba(255,240,210,.5), transparent),
-    radial-gradient(1px 1px at 58% 12%, rgba(255,240,210,.7), transparent),
-    radial-gradient(1px 1px at 66% 30%, rgba(255,240,210,.4), transparent),
-    radial-gradient(1.5px 1.5px at 88% 8%, rgba(255,240,210,.6), transparent),
-    radial-gradient(1px 1px at 94% 34%, rgba(255,240,210,.4), transparent),
-    radial-gradient(ellipse 70% 40% at 50% 100%, rgba(232,140,60,.35), transparent 70%),
-    linear-gradient(180deg, #0c0907 0%, #150e09 45%, #2e1a0e 78%, #4a2812 100%);
+/* ---------- HERO: the fort walk (scroll-driven camera) ---------- */
+.fort-run { position: relative; height: 640svh; background: var(--bg); }
+.fort-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0c0907; }
+.fort { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fort-scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(10,7,5,.7), rgba(10,7,5,0) 46%);
 }
-.moon {
-  position: absolute; top: clamp(90px, 14vh, 140px); right: clamp(24px, 12vw, 200px);
-  width: clamp(56px, 7vw, 96px); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 38% 36%, #fbf0d6, #e6cf9e 60%, #c9ad74);
-  box-shadow: 0 0 60px 10px rgba(243, 214, 150, .18), 0 0 160px 40px rgba(243, 214, 150, .07);
+.lamp { animation: flicker 5s ease-in-out infinite; }
+.lamp:nth-child(2n) { animation-duration: 6.5s; animation-delay: -2s; }
+.lamp:nth-child(3n) { animation-duration: 4.2s; animation-delay: -1s; }
+@keyframes flicker { 0%, 100% { opacity: .75; } 40% { opacity: .5; } 55% { opacity: .82; } 70% { opacity: .6; } }
+
+.hero-inner {
+  position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter);
+  top: clamp(110px, 18svh, 190px); max-width: 700px;
 }
-.fort {
-  position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 52%;
-}
-.hero-inner { position: relative; z-index: 1; max-width: 760px; }
 .eyebrow {
   font-family: var(--inscription); font-weight: 500;
   font-size: 12px; letter-spacing: .26em; text-transform: uppercase;
   color: var(--gold); margin-bottom: 22px;
 }
-.hero h1 {
+.hero-inner h1 {
   font-family: var(--serif); font-weight: 300;
   font-size: clamp(50px, 8.4vw, 120px); line-height: .98; letter-spacing: -.02em;
   text-shadow: 0 4px 40px rgba(0,0,0,.5);
 }
-.hero h1 em { font-weight: 500; }
+.hero-inner h1 em { font-weight: 500; }
 .hero-sub { max-width: 480px; margin: 26px 0 36px; color: var(--ink-dim); font-size: 17px; }
 .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.fort-beat {
+  position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter);
+  bottom: clamp(56px, 13svh, 130px); max-width: 560px;
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.fort-label {
+  font-family: var(--inscription); font-size: 12px; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 18px; opacity: 0;
+}
+.fort-label .pa { font-family: var(--pa); letter-spacing: 0; text-transform: none; font-size: 15px; margin-right: 12px; }
+.fort-beat h2 {
+  font-family: var(--serif); font-weight: 300; font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 1.02; letter-spacing: -.02em; text-shadow: 0 4px 40px rgba(0,0,0,.6);
+}
+.fort-beat h2 + p { margin-top: 18px; max-width: 420px; color: var(--ink-dim); font-size: 16px; }
+.fort-beat .w { display: inline-block; opacity: 0; }
+.fort-beat.top { top: clamp(100px, 17svh, 170px); bottom: auto; }
+
+.fort-chapters {
+  position: absolute; z-index: 2; right: var(--gutter); top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 18px; opacity: 0;
+}
+.fort-chapters button {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+  background: none; border: 0; cursor: pointer; color: var(--ink-dim);
+  font-family: var(--pa); font-size: 13px; transition: color .4s;
+}
+.fort-chapters button::after {
+  content: ""; width: 18px; height: 1px; background: currentColor; transition: width .4s var(--ease);
+}
+.fort-chapters button span { opacity: 0; transform: translateX(6px); transition: opacity .4s, transform .4s var(--ease); }
+.fort-chapters button:hover span, .fort-chapters button.on span { opacity: 1; transform: none; }
+.fort-chapters button.on { color: var(--gold); }
+.fort-chapters button.on::after { width: 36px; }
+
+.fort-cue {
+  position: absolute; z-index: 2; left: 50%; bottom: 28px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-family: var(--inscription); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-dim);
+}
+.fort-cue span { width: 1px; height: 44px; background: linear-gradient(var(--gold), transparent); animation: cue 2.2s var(--ease) infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { opacity: 0; } }
+
+.fort-fade { position: absolute; inset: 0; z-index: 3; background: var(--bg); opacity: 0; pointer-events: none; }
+
+/* reduced motion: one still frame, no walk */
+.fort-run.still { height: 100svh; }
+.fort-run.still .fort-beat, .fort-run.still .fort-chapters, .fort-run.still .fort-cue { display: none; }
 
 /* ---------- BATTLEMENTS (fort wall edge on top of a section) ---------- */
 .fortified { position: relative; }
@@ -320,7 +359,10 @@ em { font-style: italic; color: var(--gold); }
   }
   .nav-links a { font-size: 18px; }
   .nav.open .nav-links { opacity: 1; pointer-events: auto; }
-  .fort { height: 40%; }
+  .fort-run { height: 520svh; }
+  .fort-chapters { display: none; }
+  .fort-beat { bottom: 9svh; }
+  .fort-beat h2 + p { font-size: 15px; }
   .story { grid-template-columns: 1fr; gap: 14px; }
   .about-grid, .modal-grid { grid-template-columns: 1fr; }
   .about-quote { max-width: 420px; width: 100%; margin-inline: auto; }

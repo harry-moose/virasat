@@ -29,96 +29,150 @@
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="moon" aria-hidden="true"></div>
-      <svg class="fort" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-          <pattern id="m-back" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M3 16V7Q11-1 19 7V16Z" fill="#22170f"/></pattern>
-          <pattern id="m-front" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M3 16V7Q11-1 19 7V16Z" fill="#0a0705"/></pattern>
-          <linearGradient id="gate-glow" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f3c06a"/><stop offset="1" stop-color="#b5541f"/>
-          </linearGradient>
-          <path id="win" d="M-5 18V6Q-5 0 0-3Q5 0 5 6V18Z"/>
-        </defs>
+    <!-- HERO: a scroll-driven camera move through the fort -->
+    <section class="fort-run" aria-label="Virasat — a walk through the fort">
+      <div class="fort-stage">
+        <svg class="fort" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="900">
+              <stop offset="0" stop-color="#0c0907"/><stop offset=".5" stop-color="#150e09"/>
+              <stop offset=".82" stop-color="#2e1a0e"/><stop offset="1" stop-color="#4a2812"/>
+            </linearGradient>
+            <radialGradient id="horizon"><stop offset="0" stop-color="#e88c3c" stop-opacity=".38"/><stop offset="1" stop-color="#e88c3c" stop-opacity="0"/></radialGradient>
+            <radialGradient id="moon" cx=".38" cy=".36"><stop offset="0" stop-color="#fbf0d6"/><stop offset=".6" stop-color="#e6cf9e"/><stop offset="1" stop-color="#c9ad74"/></radialGradient>
+            <radialGradient id="moon-glow"><stop offset="0" stop-color="#f3d696" stop-opacity=".22"/><stop offset="1" stop-color="#f3d696" stop-opacity="0"/></radialGradient>
+            <pattern id="m-back" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M3 16V7Q11-1 19 7V16Z" fill="#22170f"/></pattern>
+            <pattern id="m-front" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M3 16V7Q11-1 19 7V16Z" fill="#0a0705"/></pattern>
+            <linearGradient id="gate-glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f3c06a"/><stop offset="1" stop-color="#b5541f"/>
+            </linearGradient>
+            <path id="win" d="M-5 18V6Q-5 0 0-3Q5 0 5 6V18Z"/>
+          </defs>
 
-        <!-- distant palace -->
-        <g fill="#22170f">
-          <rect x="0" y="262" width="1440" height="158"/>
-          <rect x="0" y="246" width="1440" height="16" fill="url(#m-back)"/>
-          <rect x="1030" y="200" width="160" height="62"/>
-          <path d="M1060 200Q1060 140 1110 122Q1160 140 1160 200Z"/>
-          <rect x="1109" y="100" width="3" height="24"/>
-          <rect x="1018" y="150" width="14" height="112"/><path d="M1014 150Q1025 124 1036 150Z"/>
-          <rect x="1188" y="150" width="14" height="112"/><path d="M1184 150Q1195 124 1206 150Z"/>
-          <rect x="250" y="214" width="120" height="48"/>
-          <path d="M280 214Q280 176 310 166Q340 176 340 214Z"/>
-          <rect x="309" y="150" width="3" height="18"/>
-        </g>
+          <!-- sky -->
+          <rect x="-3000" y="-3000" width="7440" height="3900" fill="url(#sky)"/>
+          <ellipse cx="720" cy="900" rx="1100" ry="380" fill="url(#horizon)"/>
+          <g id="stars" fill="#fff0d2"></g>
+          <circle cx="1170" cy="170" r="220" fill="url(#moon-glow)"/>
+          <circle cx="1170" cy="170" r="42" fill="url(#moon)"/>
 
-        <!-- front fort wall -->
-        <g fill="#0a0705">
-          <rect x="0" y="312" width="1440" height="108"/>
-          <rect x="0" y="296" width="1440" height="16" fill="url(#m-front)"/>
+          <g transform="translate(0 480)">
+            <!-- distant palace -->
+            <g fill="#22170f">
+              <rect x="0" y="262" width="1440" height="158"/>
+              <rect x="0" y="246" width="1440" height="16" fill="url(#m-back)"/>
+              <rect x="1030" y="200" width="160" height="62"/>
+              <path d="M1060 200Q1060 140 1110 122Q1160 140 1160 200Z"/>
+              <rect x="1109" y="100" width="3" height="24"/>
+              <rect x="1018" y="150" width="14" height="112"/><path d="M1014 150Q1025 124 1036 150Z"/>
+              <rect x="1188" y="150" width="14" height="112"/><path d="M1184 150Q1195 124 1206 150Z"/>
+              <rect x="250" y="214" width="120" height="48"/>
+              <path d="M280 214Q280 176 310 166Q340 176 340 214Z"/>
+              <rect x="309" y="150" width="3" height="18"/>
+            </g>
 
-          <!-- bastion 1 + chhatri -->
-          <path d="M80 420L88 250H198L206 420Z"/>
-          <rect x="88" y="234" width="110" height="16" fill="url(#m-front)"/>
-          <rect x="125" y="214" width="4" height="22"/><rect x="157" y="214" width="4" height="22"/>
-          <rect x="119" y="209" width="48" height="6"/>
-          <path d="M123 209Q123 185 143 177Q163 185 163 209Z"/><rect x="142" y="163" width="2" height="15"/>
+            <!-- front fort wall -->
+            <g fill="#0a0705">
+              <rect x="-3000" y="312" width="7440" height="900"/>
+              <rect x="-3000" y="296" width="7440" height="16" fill="url(#m-front)"/>
 
-          <!-- bastion 2 -->
-          <path d="M410 420L418 262H528L536 420Z"/>
-          <rect x="418" y="246" width="110" height="16" fill="url(#m-front)"/>
+              <!-- bastion 1 + chhatri -->
+              <path d="M80 420L88 250H198L206 420Z"/>
+              <rect x="88" y="234" width="110" height="16" fill="url(#m-front)"/>
+              <rect x="125" y="214" width="4" height="22"/><rect x="157" y="214" width="4" height="22"/>
+              <rect x="119" y="209" width="48" height="6"/>
+              <path d="M123 209Q123 185 143 177Q163 185 163 209Z"/><rect x="142" y="163" width="2" height="15"/>
 
-          <!-- main gateway -->
-          <rect x="616" y="178" width="198" height="242"/>
-          <rect x="616" y="162" width="198" height="16" fill="url(#m-front)"/>
-          <path d="M590 420L596 128H636L642 420Z"/>
-          <path d="M592 128Q592 100 616 90Q640 100 640 128Z"/><rect x="615" y="74" width="2" height="17"/>
-          <path d="M788 420L794 128H834L840 420Z"/>
-          <path d="M790 128Q790 100 814 90Q838 100 838 128Z"/><rect x="813" y="74" width="2" height="17"/>
+              <!-- bastion 2 -->
+              <path d="M410 420L418 262H528L536 420Z"/>
+              <rect x="418" y="246" width="110" height="16" fill="url(#m-front)"/>
 
-          <!-- bastion 3 -->
-          <path d="M916 420L924 256H1034L1042 420Z"/>
-          <rect x="924" y="240" width="110" height="16" fill="url(#m-front)"/>
+              <!-- main gateway -->
+              <rect x="616" y="178" width="198" height="242"/>
+              <rect x="616" y="162" width="198" height="16" fill="url(#m-front)"/>
+              <path d="M590 420L596 128H636L642 420Z"/>
+              <path d="M592 128Q592 100 616 90Q640 100 640 128Z"/><rect x="615" y="74" width="2" height="17"/>
+              <path d="M788 420L794 128H834L840 420Z"/>
+              <path d="M790 128Q790 100 814 90Q838 100 838 128Z"/><rect x="813" y="74" width="2" height="17"/>
 
-          <!-- bastion 4 + chhatri -->
-          <path d="M1246 420L1254 246H1364L1372 420Z"/>
-          <rect x="1254" y="230" width="110" height="16" fill="url(#m-front)"/>
-          <rect x="1291" y="210" width="4" height="22"/><rect x="1323" y="210" width="4" height="22"/>
-          <rect x="1285" y="205" width="48" height="6"/>
-          <path d="M1289 205Q1289 181 1309 173Q1329 181 1329 205Z"/><rect x="1308" y="159" width="2" height="15"/>
-        </g>
+              <!-- bastion 3 -->
+              <path d="M916 420L924 256H1034L1042 420Z"/>
+              <rect x="924" y="240" width="110" height="16" fill="url(#m-front)"/>
 
-        <!-- lit gateway -->
-        <path d="M670 420V300C670 262 700 244 715 232C730 244 760 262 760 300V420Z" fill="url(#gate-glow)" opacity=".92"/>
-        <path d="M680 420V302C680 270 704 255 715 246C726 255 750 270 750 302V420" fill="none" stroke="#0a0705" stroke-width="3"/>
-        <line x1="715" y1="248" x2="715" y2="420" stroke="#0a0705" stroke-width="2"/>
-        <rect x="665" y="194" width="100" height="26" fill="none" stroke="#c99a45" stroke-opacity=".55"/>
-        <text x="715" y="213" text-anchor="middle" font-family="Noto Serif Gurmukhi, serif" font-weight="600" font-size="14" fill="#c99a45">ਵਿਰਾਸਤ</text>
+              <!-- bastion 4 + chhatri -->
+              <path d="M1246 420L1254 246H1364L1372 420Z"/>
+              <rect x="1254" y="230" width="110" height="16" fill="url(#m-front)"/>
+              <rect x="1291" y="210" width="4" height="22"/><rect x="1323" y="210" width="4" height="22"/>
+              <rect x="1285" y="205" width="48" height="6"/>
+              <path d="M1289 205Q1289 181 1309 173Q1329 181 1329 205Z"/><rect x="1308" y="159" width="2" height="15"/>
+            </g>
 
-        <!-- lit windows -->
-        <g fill="#e8a24e">
-          <use href="#win" x="143" y="290" opacity=".7"/>
-          <use href="#win" x="473" y="300" opacity=".5"/>
-          <use href="#win" x="616" y="210" opacity=".6"/>
-          <use href="#win" x="814" y="210" opacity=".6"/>
-          <use href="#win" x="970" y="296" opacity=".55"/>
-          <use href="#win" x="1309" y="286" opacity=".7"/>
-          <use href="#win" x="300" y="346" opacity=".35"/>
-          <use href="#win" x="1150" y="346" opacity=".35"/>
-        </g>
-      </svg>
-      <div class="hero-inner">
-        <p class="eyebrow reveal">Punjabi heritage · Handpicked designs</p>
-        <h1 class="reveal">Wear your<br><em>heritage.</em></h1>
-        <p class="hero-sub reveal">T-shirts inspired by the land of five rivers — its history, its script, its songs and its spirit.</p>
-        <div class="hero-cta reveal">
-          <a href="#collection" class="btn btn-gold">View the collection</a>
-          <a href="#visit" class="btn btn-ghost">Find our store</a>
+            <!-- lit gateway -->
+            <path d="M670 420V300C670 262 700 244 715 232C730 244 760 262 760 300V420Z" fill="url(#gate-glow)" opacity=".94"/>
+            <g id="gate-doors">
+              <path d="M680 420V302C680 270 704 255 715 246C726 255 750 270 750 302V420" fill="none" stroke="#0a0705" stroke-width="3"/>
+              <line x1="715" y1="248" x2="715" y2="420" stroke="#0a0705" stroke-width="2"/>
+            </g>
+            <rect x="665" y="194" width="100" height="26" fill="none" stroke="#c99a45" stroke-opacity=".55"/>
+            <text x="715" y="213" text-anchor="middle" font-family="Noto Serif Gurmukhi, serif" font-weight="600" font-size="14" fill="#c99a45">ਵਿਰਾਸਤ</text>
+
+            <!-- lit windows -->
+            <g fill="#e8a24e">
+              <use class="lamp" href="#win" x="143" y="290"/>
+              <use class="lamp" href="#win" x="473" y="300"/>
+              <use class="lamp" href="#win" x="616" y="210"/>
+              <use class="lamp" href="#win" x="814" y="210"/>
+              <use class="lamp" href="#win" x="970" y="296"/>
+              <use class="lamp" href="#win" x="1309" y="286"/>
+              <use class="lamp" href="#win" x="300" y="346"/>
+              <use class="lamp" href="#win" x="1150" y="346"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="fort-scrim" aria-hidden="true"></div>
+
+        <!-- 0 · opening title -->
+        <div class="hero-inner fort-intro" data-in="-1,-0.5" data-out="0.02,0.07">
+          <p class="eyebrow reveal">Punjabi heritage · Handpicked designs</p>
+          <h1 class="reveal">Wear your<br><em>heritage.</em></h1>
+          <p class="hero-sub reveal">T-shirts inspired by the land of five rivers — its history, its script, its songs and its spirit.</p>
+          <div class="hero-cta reveal">
+            <a href="#collection" class="btn btn-gold">View the collection</a>
+            <a href="#visit" class="btn btn-ghost">Find our store</a>
+          </div>
         </div>
+
+        <!-- 1–4 · stops along the walk -->
+        <div class="fort-beat" data-in="0.15,0.21" data-out="0.29,0.33">
+          <p class="fort-label"><span class="pa">ਛਤਰੀ</span> 01 · The Chhatri</p>
+          <h2 data-split>Every stone remembers.</h2>
+          <p data-split>Domed pavilions crowned the forts of Punjab — places to rest, to watch, and to remember.</p>
+        </div>
+        <div class="fort-beat top" data-in="0.37,0.43" data-out="0.51,0.55">
+          <p class="fort-label"><span class="pa">ਵਿਰਾਸਤ</span> 02 · Virasat</p>
+          <h2 data-split>What we inherit, we carry.</h2>
+          <p data-split>Virasat means heritage. Our designs carry it out of the museum and into everyday life.</p>
+        </div>
+        <div class="fort-beat" data-in="0.59,0.65" data-out="0.73,0.76">
+          <p class="fort-label"><span class="pa">ਝਰੋਖਾ</span> 03 · The Jharokha</p>
+          <h2 data-split>Stories told by lamplight.</h2>
+          <p data-split>Of kings and poets, rivers and harvests — the stories behind every shirt.</p>
+        </div>
+        <div class="fort-beat" data-in="0.79,0.84" data-out="0.89,0.93">
+          <p class="fort-label"><span class="pa">ਦਰਵਾਜ਼ਾ</span> 04 · The Gate</p>
+          <h2 data-split>Step inside.</h2>
+        </div>
+
+        <nav class="fort-chapters" aria-label="Fort chapters">
+          <button data-go="0.25"><span>ਛਤਰੀ</span></button>
+          <button data-go="0.47"><span>ਵਿਰਾਸਤ</span></button>
+          <button data-go="0.69"><span>ਝਰੋਖਾ</span></button>
+          <button data-go="0.86"><span>ਦਰਵਾਜ਼ਾ</span></button>
+        </nav>
+
+        <p class="fort-cue" aria-hidden="true"><span></span>Scroll</p>
+        <div class="fort-fade" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -256,5 +310,6 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="fort.js"></script>
 </body>
 </html>
