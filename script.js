@@ -11,13 +11,13 @@ const PRODUCTS = [
   {
     name: "Panj Aab", pa: "ਪੰਜ ਆਬ", category: "history", price: 799,
     colour: "Black", tee: "#141210", printColour: "#c9a24a",
-    story: "Five rivers, five lines — the Jhelum, Chenab, Ravi, Beas and Sutlej drawn as one flowing mark. A tribute to the waters that gave Punjab its name.",
+    story: "Five rivers, five lines — the Jhelum, Chenab, Ravi, Beas and Sutlej drawn as one flowing mark. A tribute to the waters that gave Panjaab its name.",
     print: "rivers",
   },
   {
     name: "Painti", pa: "ੳ ਅ ੲ", category: "language", price: 699,
     colour: "Ivory", tee: "#efe7d6", printColour: "#1a1712",
-    story: "The opening letters of the Gurmukhi alphabet — the first thing every Punjabi child learns to write. Simple, bold and timeless.",
+    story: "The opening letters of the Gurmukhi alphabet — the first thing every Panjaabi child learns to write. Simple, bold and timeless.",
     print: "text", printText: "ੳ ਅ ੲ", printSize: 52,
   },
   {
@@ -29,31 +29,31 @@ const PRODUCTS = [
   {
     name: "Chardi Kala", pa: "ਚੜ੍ਹਦੀ ਕਲਾ", category: "spirit", price: 749,
     colour: "Mustard", tee: "#c9962e", printColour: "#1a1712",
-    story: "Eternal optimism. A rising spirit in good times and bad. Perhaps the most Punjabi idea of all.",
+    story: "Eternal optimism. A rising spirit in good times and bad. Perhaps the most Panjaabi idea of all.",
     print: "stack", printLines: ["ਚੜ੍ਹਦੀ", "ਕਲਾ"], printSize: 36,
   },
   {
     name: "Phulkari", pa: "ਫੁਲਕਾਰੀ", category: "folk", price: 899,
     colour: "Black", tee: "#141210", printColour: "#e0802b",
-    story: "Diamond motifs borrowed from the hand-embroidered phulkari shawls of Punjab — geometry stitched with generations of patience.",
+    story: "Diamond motifs borrowed from the hand-embroidered phulkari shawls of Panjaab — geometry stitched with generations of patience.",
     print: "phulkari",
   },
   {
     name: "Dhol", pa: "ਢੋਲ", category: "folk", price: 749,
     colour: "Olive", tee: "#4a4a2c", printColour: "#f2ebdd",
-    story: "The heartbeat of every Punjabi celebration. When the dhol starts, nobody stays seated.",
+    story: "The heartbeat of every Panjaabi celebration. When the dhol starts, nobody stays seated.",
     print: "dhol",
   },
   {
     name: "Heer", pa: "ਹੀਰ ਰਾਂਝਾ", category: "folk", price: 799,
     colour: "Ivory", tee: "#efe7d6", printColour: "#5a1e1e",
-    story: "Waris Shah’s Heer — the great love story of Punjab, sung across both sides of the border for nearly three centuries.",
+    story: "Waris Shah’s Heer — the great love story of Panjaab, sung across both sides of the border for nearly three centuries.",
     print: "stack", printLines: ["ਹੀਰ", "ਰਾਂਝਾ"], printSize: 38,
   },
   {
-    name: "Sher-e-Punjab", pa: "ਸ਼ੇਰ-ਏ-ਪੰਜਾਬ", category: "history", price: 899,
+    name: "Sher-e-Panjaab", pa: "ਸ਼ੇਰ-ਏ-ਪੰਜਾਬ", category: "history", price: 899,
     colour: "Black", tee: "#141210", printColour: "#c9a24a",
-    story: "Maharaja Ranjit Singh, the Lion of Punjab, who united the land into a great empire from Lahore. Strength with justice.",
+    story: "Maharaja Ranjit Singh, the Lion of Panjaab, who united the land into a great empire from Lahore. Strength with justice.",
     print: "stack", printLines: ["ਸ਼ੇਰ-ਏ", "ਪੰਜਾਬ"], printSize: 32, ornament: true,
   },
 ];
