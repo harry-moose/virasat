@@ -34,7 +34,7 @@
       <div class="fort-stage">
         <!-- Layers, far to near. data-k = depth (1 = the fort's front face).
              Far layers move and zoom less, so the scene has real depth. -->
-        <svg class="fort-layer" data-k="0.12" data-push="4" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg class="fort-layer" data-k="0.35" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="900">
               <stop offset="0" stop-color="#0c0907"/><stop offset=".5" stop-color="#150e09"/>
@@ -62,7 +62,7 @@
           <circle cx="1170" cy="170" r="42" fill="url(#moon)"/>
 
         </svg>
-        <svg class="fort-layer" data-k="0.55" data-push="10" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg class="fort-layer" data-k="0.8" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g transform="translate(0 480)">
             <!-- distant palace -->
             <g fill="#22170f">
@@ -80,14 +80,7 @@
 
           </g>
         </svg>
-        <!-- giant lettering that stands BEHIND the fort walls -->
-        <svg class="fort-layer" data-k="0.9" data-push="18" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <g class="deep" data-text="ਪੰਜਾਬ" data-x="1050" data-x-phone="720" data-y="850" data-size="270" data-style="outline" data-in="-1,-0.5" data-out="0.02,0.07"></g>
-          <g class="deep" data-desktop data-text="ਛਤਰੀ" data-x="143" data-y="726" data-size="66" data-in="0.13,0.21" data-out="0.29,0.33"></g>
-          <g class="deep" data-desktop data-text="ਕਥਾ" data-x="1309" data-y="722" data-size="76" data-in="0.57,0.65" data-out="0.73,0.76"></g>
-          <g class="deep" data-text="ਜੀ ਆਇਆਂ ਨੂੰ" data-x="715" data-y="548" data-size="56" data-in="0.78,0.85" data-out="0.885,0.92"></g>
-        </svg>
-        <svg class="fort-layer" data-k="1" data-push="26" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg class="fort-layer" data-k="1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g transform="translate(0 480)">
             <!-- front fort wall -->
             <g fill="#0a0705">
@@ -191,6 +184,9 @@
 
         <p class="fort-cue" aria-hidden="true"><span></span>Scroll</p>
         <div class="fort-fade" aria-hidden="true"></div>
+
+        <!-- inside the fort: a lamp-lit hall with the shirts on mannequins (built by hall.js) -->
+        <div class="hall" aria-label="Inside the fort — the collection on display"></div>
       </div>
     </section>
 
@@ -300,9 +296,33 @@
     </section>
   </main>
 
-  <footer class="footer fortified">
-    <div class="footer-pa" aria-hidden="true">ਵਿਰਾਸਤ</div>
-    <p>© <span id="year"></span> Virasat. Wear your heritage.</p>
+  <!-- FOOTER: the fort doors swing shut -->
+  <footer class="door-run fortified" id="footer">
+    <div class="door-stage">
+      <div class="door-gate">
+        <p class="door-plaque">ਵਿਰਾਸਤ</p>
+        <div class="door-frame">
+          <div class="door-arch">
+            <div class="door-inside">
+              <p class="pa">ਧੰਨਵਾਦ</p>
+              <p>Thank you for visiting</p>
+            </div>
+            <div class="door-leaf door-left"><span class="ring"></span></div>
+            <div class="door-leaf door-right"><span class="ring"></span></div>
+          </div>
+          <svg class="door-line" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M0 125V48C0 22 32 10 50 0C68 10 100 22 100 48V125" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p class="footer-brand">VIRASAT <span>ਵਿਰਾਸਤ</span></p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#collection">Collection</a><a href="#stories">Stories</a><a href="#about">About</a><a href="#visit">Visit</a>
+          <a href="#" class="js-whatsapp" target="_blank" rel="noopener">WhatsApp</a><a href="#" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+        <p class="footer-meta">Shop No. 00, Main Bazaar, Your City, Punjab · Mon–Sat 10 am – 8 pm</p>
+        <p class="footer-copy">© <span id="year"></span> Virasat. Wear your heritage.</p>
+      </div>
+    </div>
   </footer>
 
   <!-- PRODUCT DETAIL -->
@@ -328,6 +348,8 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="hall.js"></script>
   <script src="fort.js"></script>
+  <script src="door.js"></script>
 </body>
 </html>

@@ -96,7 +96,7 @@ em { font-style: italic; color: var(--gold); }
 .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
 /* ---------- HERO: the fort walk (scroll-driven camera) ---------- */
-.fort-run { position: relative; height: 640svh; background: var(--bg); }
+.fort-run { position: relative; height: 2300svh; background: var(--bg); }
 .fort-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0c0907; }
 .fort-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
 .fort-scrim {
@@ -142,7 +142,6 @@ em { font-style: italic; color: var(--gold); }
 }
 .fort-beat h2 + p { margin-top: 18px; max-width: 420px; color: var(--ink-dim); font-size: 16px; }
 .fort-beat .w { display: inline-block; opacity: 0; transform-origin: 50% 100%; }
-.fort-beat h2, .fort-beat h2 + p { perspective: 700px; }
 .fort-beat.top { top: clamp(100px, 17svh, 170px); bottom: auto; }
 
 .fort-chapters {
@@ -170,11 +169,13 @@ em { font-style: italic; color: var(--gold); }
 .fort-cue span { width: 1px; height: 44px; background: linear-gradient(var(--gold), transparent); animation: cue 2.2s var(--ease) infinite; transform-origin: top; }
 @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { opacity: 0; } }
 
-.fort-fade { position: absolute; inset: 0; z-index: 3; background: var(--bg); opacity: 0; pointer-events: none; }
+.fort-fade { position: absolute; inset: 0; z-index: 3; background: radial-gradient(ellipse at 50% 55%, #f3c06a, #c9772e 75%); opacity: 0; pointer-events: none; }
+.fort-stage.inside .fort-layer, .fort-stage.inside .fort-scrim, .fort-stage.inside .fort-intro,
+.fort-stage.inside .fort-beat, .fort-stage.inside .fort-chapters, .fort-stage.inside .fort-cue { visibility: hidden !important; }
 
 /* reduced motion: one still frame, no walk */
 .fort-run.still { height: 100svh; }
-.fort-run.still .fort-beat, .fort-run.still .fort-chapters, .fort-run.still .fort-cue { display: none; }
+.fort-run.still .fort-beat, .fort-run.still .fort-chapters, .fort-run.still .fort-cue, .fort-run.still .hall { display: none; }
 
 /* ---------- BATTLEMENTS (fort wall edge on top of a section) ---------- */
 .fortified { position: relative; }
@@ -350,6 +351,136 @@ em { font-style: italic; color: var(--gold); }
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 
+/* ---------- THE HALL (inside the fort, CSS 3D) ---------- */
+.hall {
+  position: absolute; inset: 0; z-index: 4; visibility: hidden; overflow: hidden;
+  background: radial-gradient(ellipse 70% 55% at 50% 42%, #2a1a0f, #0b0806 78%);
+}
+.hall-world { position: absolute; z-index: 0; left: 50%; top: 44%; width: 0; height: 0; }  /* the eye: vanishing point */
+.hall-world > div { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; backface-visibility: hidden; }
+.hall-floor {
+  background:
+    linear-gradient(90deg, transparent 500px, #c99a45 500px 506px, #561a17 506px 1014px, #c99a45 1014px 1020px, transparent 1020px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.4) 0 2px, transparent 2px 150px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.4) 0 2px, transparent 2px 152px),
+    linear-gradient(90deg, #22160d, #3a2616 50%, #22160d);
+}
+.hall-ceil { background: repeating-linear-gradient(0deg, #0d0906 0 40px, #17100a 40px 300px); }
+.hall-wall {
+  background:
+    var(--jali) 0 0 / 66px 66px,
+    linear-gradient(180deg, #1a110a 0%, #3b2516 45%, #4a2f1c 80%, #2a1a0f 100%);
+  box-shadow: inset 0 -160px 0 -150px rgba(201,154,69,.35), inset 0 -200px 80px -120px rgba(0,0,0,.6);
+}
+.hall-portal svg { width: 100%; height: 100%; display: block; }
+.hall-lamp { background: radial-gradient(circle at 50% 42%, rgba(255,196,110,.55), rgba(255,160,70,.12) 38%, transparent 66%); }
+.hall-lamp .flame {
+  position: absolute; left: 50%; top: 40%; width: 18px; height: 30px; margin: -15px 0 0 -9px;
+  border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 70%, #fff3c4, #ffb347 55%, #e06a1c);
+  box-shadow: 0 0 30px 10px rgba(255,170,80,.45);
+  animation: flame 2.4s ease-in-out infinite;
+}
+@keyframes flame { 0%,100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.08, .94) rotate(2deg); } }
+.hall-pool { background: radial-gradient(ellipse at center, rgba(243,192,106,.32), transparent 65%); }
+.hall-halo { background: radial-gradient(ellipse 50% 45% at 50% 45%, rgba(243,192,106,.22), transparent 70%); }
+.hall-mq { cursor: pointer; }
+.hall-mq .mq-art { width: 100%; height: 100%; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); transition: filter .4s; }
+.hall-mq:hover .mq-art { filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)) brightness(1.12); }
+.mq-plate {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: 200px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+}
+.mq-name { font-family: var(--serif); font-size: 24px; color: var(--ink); line-height: 1.1; }
+.mq-meta { font-family: var(--pa); font-size: 15px; color: var(--gold); }
+.hall-end { display: grid; place-items: center; background:
+    radial-gradient(ellipse 50% 40% at 50% 45%, rgba(243,192,106,.18), transparent 70%),
+    var(--jali) 0 0 / 66px 66px, linear-gradient(180deg, #1c120b, #3b2516 70%, #2a1a0f); }
+.hall-end-inner { text-align: center; transform: translateY(150px); }
+.hall-end .pa { font-family: var(--pa); font-weight: 800; font-size: 120px; color: var(--gold); line-height: 1.2; }
+.hall-end h3 { font-family: var(--serif); font-weight: 300; font-size: 64px; line-height: 1.05; margin: 10px 0 36px; color: var(--ink); }
+.hall-end .btn { font-size: 18px; padding: 20px 40px; }
+
+.hall-intro {
+  position: absolute; z-index: 1; left: 0; right: 0; top: 22svh; text-align: center; pointer-events: none; opacity: 0;
+}
+.hall-intro .pa { font-family: var(--pa); color: var(--gold); font-size: clamp(18px, 2vw, 24px); margin-bottom: 8px; }
+.hall-intro h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 6vw, 88px); line-height: 1; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
+.hall-captions { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(20px, 5svh, 48px); height: 96px; }
+.hall-cap {
+  position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 16px;
+  opacity: 0; visibility: hidden;
+}
+.hall-pick {
+  display: flex; flex-direction: column; gap: 2px; background: none; border: 0; color: var(--ink); cursor: pointer; font: inherit;
+  padding: 12px 0;
+}
+.hall-pick.l { align-items: flex-start; text-align: left; }
+.hall-pick.r { align-items: flex-end; text-align: right; }
+.hp-pa { font-family: var(--pa); color: var(--gold); font-size: 14px; }
+.hp-name { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.1; text-shadow: 0 4px 24px rgba(0,0,0,.8); }
+.hp-price { font-family: var(--inscription); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-dim); transition: color .3s; }
+.hall-pick:hover .hp-price { color: var(--gold); }
+.hall-bay { font-family: var(--inscription); font-size: 11px; letter-spacing: .2em; color: var(--ink-dim); padding-bottom: 16px; }
+.hall-amber { position: absolute; z-index: 2; inset: 0; background: radial-gradient(ellipse at 50% 55%, #f3c06a, #c9772e 75%); pointer-events: none; }
+
+/* ---------- FOOTER: the doors close ---------- */
+.door-run { --section-bg: var(--fort); position: relative; height: 210svh; background: var(--fort); }
+.door-stage {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center;
+  padding: 70px var(--gutter) clamp(20px, 4svh, 40px);
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 2px, transparent 2px 26px),
+    linear-gradient(180deg, #120c08, #1f140c 60%, #120c08);
+}
+.door-gate { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.door-plaque {
+  font-family: var(--pa); font-weight: 600; color: var(--gold); font-size: 20px;
+  padding: 6px 26px; border: 1px solid rgba(201,154,69,.5);
+}
+.door-frame { position: relative; width: min(64vw, 380px, 38svh); aspect-ratio: 4 / 5; }
+.door-arch {
+  position: absolute; inset: 0; perspective: 1000px;
+  -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat;
+}
+.door-line { position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 10px); fill: none; stroke: var(--gold); stroke-opacity: .55; stroke-width: 1.5; }
+.door-inside {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding-top: 18%;
+  background: radial-gradient(ellipse at 50% 60%, #f3c06a, #b5541f 85%);
+  color: #2a1608;
+}
+.door-inside .pa { font-family: var(--pa); font-weight: 800; font-size: clamp(30px, 4vw, 44px); }
+.door-inside p:last-child { font-family: var(--inscription); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.door-leaf {
+  position: absolute; top: 0; bottom: 0; width: 50%; backface-visibility: hidden;
+  background:
+    radial-gradient(circle, #d9ae5c 0 3px, rgba(0,0,0,.5) 3.5px 4.5px, transparent 5px) 14px 20px / 42px 52px,
+    linear-gradient(0deg, transparent 24%, #1a0f07 24% 27%, transparent 27% 72%, #1a0f07 72% 75%, transparent 75%),
+    repeating-linear-gradient(90deg, #4a2c16 0 30px, #3a2210 30px 32px),
+    #3a2210;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.55);
+  will-change: transform;
+}
+.door-left { left: 0; transform-origin: left center; border-right: 1px solid #120a05; }
+.door-right { right: 0; transform-origin: right center; border-left: 1px solid #120a05; }
+.door-leaf .ring {
+  position: absolute; top: 56%; width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid #d9ae5c; box-shadow: 0 2px 4px rgba(0,0,0,.6);
+}
+.door-left .ring { right: 10px; }
+.door-right .ring { left: 10px; }
+.door-gate.shut .door-frame { animation: thud .5s var(--ease); }
+@keyframes thud { 30% { transform: scale(.992) translateY(1px); } }
+.footer-info { text-align: center; opacity: 0; }
+.footer-brand { font-family: var(--inscription); font-weight: 700; letter-spacing: .3em; font-size: 16px; }
+.footer-brand span { font-family: var(--pa); color: var(--gold); letter-spacing: 0; margin-left: 8px; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 14px 0 12px; }
+.footer-links a { font-family: var(--inscription); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); }
+.footer-links a:hover { color: var(--gold); }
+.footer-meta, .footer-copy { color: var(--ink-dim); font-size: 13px; }
+.footer-copy { margin-top: 4px; font-size: 12px; letter-spacing: .06em; }
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 860px) {
   .nav-toggle { display: block; }
@@ -360,7 +491,7 @@ em { font-style: italic; color: var(--gold); }
   }
   .nav-links a { font-size: 18px; }
   .nav.open .nav-links { opacity: 1; pointer-events: auto; }
-  .fort-run { height: 520svh; }
+  .fort-run { height: 1900svh; }
   .fort-chapters { display: none; }
   .fort-beat { bottom: 9svh; }
   .fort-beat h2 + p { font-size: 15px; }
@@ -368,6 +499,10 @@ em { font-style: italic; color: var(--gold); }
   .about-grid, .modal-grid { grid-template-columns: 1fr; }
   .about-quote { max-width: 420px; width: 100%; margin-inline: auto; }
   .modal-art { min-height: 300px; padding: 28px; }
+  .hall-captions { height: 84px; }
+  .hp-name { font-size: 19px; }
+  .hall-bay { display: none; }
+  .hall-cap { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

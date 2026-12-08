@@ -167,10 +167,8 @@ document.querySelectorAll(".chip").forEach(chip => {
 // Modal
 const modal = document.getElementById("product-modal");
 const $ = id => document.getElementById(id);
-grid.addEventListener("click", e => {
-  const card = e.target.closest(".card");
-  if (!card) return;
-  const p = PRODUCTS[card.dataset.index];
+function openProduct(i) {
+  const p = PRODUCTS[i];
   $("modal-art").innerHTML = productVisual(p);
   $("modal-cat").textContent = CATEGORY_LABEL[p.category];
   $("modal-title").textContent = p.name;
@@ -180,6 +178,11 @@ grid.addEventListener("click", e => {
   $("modal-colour").textContent = p.colour;
   $("modal-ask").href = waLink(`Hi Virasat! I'd like to know more about the "${p.name}" T-shirt (${p.colour}).`);
   modal.showModal();
+}
+window.openProduct = openProduct; // used by the hall's mannequins too
+grid.addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (card) openProduct(card.dataset.index);
 });
 modal.querySelector(".modal-close").addEventListener("click", () => modal.close());
 modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
