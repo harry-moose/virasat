@@ -32,7 +32,9 @@
     <!-- HERO: a scroll-driven camera move through the fort -->
     <section class="fort-run" aria-label="Virasat — a walk through the fort">
       <div class="fort-stage">
-        <svg class="fort" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- Layers, far to near. data-k = depth (1 = the fort's front face).
+             Far layers move and zoom less, so the scene has real depth. -->
+        <svg class="fort-layer" data-k="0.12" data-push="4" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="900">
               <stop offset="0" stop-color="#0c0907"/><stop offset=".5" stop-color="#150e09"/>
@@ -47,6 +49,9 @@
               <stop offset="0" stop-color="#f3c06a"/><stop offset="1" stop-color="#b5541f"/>
             </linearGradient>
             <path id="win" d="M-5 18V6Q-5 0 0-3Q5 0 5 6V18Z"/>
+            <linearGradient id="gold-face" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f0cf86"/><stop offset=".55" stop-color="#c99a45"/><stop offset="1" stop-color="#8f5f26"/>
+            </linearGradient>
           </defs>
 
           <!-- sky -->
@@ -56,6 +61,8 @@
           <circle cx="1170" cy="170" r="220" fill="url(#moon-glow)"/>
           <circle cx="1170" cy="170" r="42" fill="url(#moon)"/>
 
+        </svg>
+        <svg class="fort-layer" data-k="0.55" data-push="10" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g transform="translate(0 480)">
             <!-- distant palace -->
             <g fill="#22170f">
@@ -71,6 +78,17 @@
               <rect x="309" y="150" width="3" height="18"/>
             </g>
 
+          </g>
+        </svg>
+        <!-- giant lettering that stands BEHIND the fort walls -->
+        <svg class="fort-layer" data-k="0.9" data-push="18" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="deep" data-text="ਪੰਜਾਬ" data-x="1050" data-x-phone="720" data-y="850" data-size="270" data-style="outline" data-in="-1,-0.5" data-out="0.02,0.07"></g>
+          <g class="deep" data-desktop data-text="ਛਤਰੀ" data-x="143" data-y="726" data-size="66" data-in="0.13,0.21" data-out="0.29,0.33"></g>
+          <g class="deep" data-desktop data-text="ਕਥਾ" data-x="1309" data-y="722" data-size="76" data-in="0.57,0.65" data-out="0.73,0.76"></g>
+          <g class="deep" data-text="ਜੀ ਆਇਆਂ ਨੂੰ" data-x="715" data-y="548" data-size="56" data-in="0.78,0.85" data-out="0.885,0.92"></g>
+        </svg>
+        <svg class="fort-layer" data-k="1" data-push="26" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(0 480)">
             <!-- front fort wall -->
             <g fill="#0a0705">
               <rect x="-3000" y="312" width="7440" height="900"/>
