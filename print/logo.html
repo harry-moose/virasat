@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virasat — logo</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@400;500&family=Noto+Serif+Gurmukhi:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       VIRASAT — logo, inspired by the kesri pennant (nishan) flown by
+       Maharaja Ranjit Singh's Sarkar-e-Khalsa. Shape and colour from the
+       flag; the sacred emblem and inscription are left out on purpose.
+       ============================================================ */
+    .night { --bg: #100c08; --ink: #f0e4cc; --dim: rgba(240,228,204,.6); --gold: #c99a45; --pole: #c99a45; --letter: #1d1208; }
+    .day   { --bg: #f3eadb; --ink: #2b1d12; --dim: rgba(43,29,18,.65); --gold: #8f5f1c; --pole: #5a3a1a; --letter: #1d1208; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #2a2622; font-family: "Inter", sans-serif; }
+    .sheet { padding: 40px; display: grid; gap: 28px; justify-content: center; }
+    .sheet > h1 { font: 500 14px "Cinzel", serif; letter-spacing: .3em; color: #c99a45; text-align: center; }
+    .row { display: grid; grid-template-columns: repeat(3, 340px); gap: 22px; }
+    .tile { background: var(--bg); aspect-ratio: 1; display: grid; place-items: center; position: relative; }
+    .tile svg { width: 78%; height: 78%; overflow: visible; }
+    .tile .cap { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: 500 10px "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+    .note { max-width: 1060px; margin: 6px auto 0; text-align: center; color: #b9afa2; font-size: 13px; line-height: 1.6; }
+
+    .wm { font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .38em; fill: var(--ink); }
+    .tag { font-family: "Cinzel", serif; font-weight: 500; letter-spacing: .32em; fill: var(--gold); }
+    .pa { font-family: "Noto Serif Gurmukhi", serif; font-weight: 800; fill: var(--letter); }
+    .ring-text { font-family: "Cinzel", serif; font-weight: 700; letter-spacing: .3em; fill: var(--ink); }
+    .ring-pa { font-family: "Noto Serif Gurmukhi", serif; font-weight: 700; letter-spacing: 0; fill: var(--gold); }
+
+    /* export mode: ?only=<id> shows a single logo on a transparent page */
+    body.only { background: transparent; }
+    body.only .sheet { padding: 0; display: block; }
+    body.only .sheet > h1, body.only .note, body.only .cap { display: none; }
+    body.only .row { display: block; }
+    body.only .tile { display: none; width: 1000px; height: 1000px; background: transparent; }
+    body.only .tile.show { display: grid; }
+    body.only .tile svg { width: 86%; height: 86%; }
+    body.only.with-bg .tile.show { background: var(--bg); }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>VIRASAT · LOGO</h1>
+
+    <!-- one set of drawings; JS copies them into night + day rows -->
+    <template id="logos">
+      <!-- 1 · THE NISHAN: pennant on its pole, with the name -->
+      <div class="tile" data-id="nishan">
+        <svg viewBox="0 0 300 300" aria-label="Virasat logo: kesri pennant with ਵਿਰਾਸਤ">
+          <defs>
+            <linearGradient id="kesri-ID" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f2a640"/><stop offset=".55" stop-color="#e48a24"/><stop offset="1" stop-color="#c96a17"/>
+            </linearGradient>
+            <linearGradient id="fold-ID" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".3" stop-color="#000" stop-opacity=".12"/>
+              <stop offset=".42" stop-color="#fff" stop-opacity=".12"/><stop offset=".62" stop-color="#000" stop-opacity="0"/>
+              <stop offset=".8" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- pole + finial -->
+          <rect x="52" y="34" width="5" height="186" rx="2" fill="var(--pole)"/>
+          <path d="M54.5 14L61 30L54.5 36L48 30Z" fill="var(--pole)"/>
+          <!-- the pennant, flying to the right with a gentle wave -->
+          <path id="flag-ID" d="M57 44C104 34 160 66 268 104C162 122 104 168 57 164Z" fill="url(#kesri-ID)"/>
+          <path d="M57 44C104 34 160 66 268 104C162 122 104 168 57 164Z" fill="url(#fold-ID)"/>
+          <!-- the dark sleeve at the hoist, as on the flag -->
+          <path d="M57 44C63 43 68 43 72 43V164.5C67 164.2 62 164 57 164Z" fill="var(--letter)" opacity=".85"/>
+          <text class="pa" x="136" y="117" text-anchor="middle" font-size="34" transform="rotate(5 136 108)">ਵਿਰਾਸਤ</text>
+          <!-- wordmark -->
+          <text class="wm" x="154" y="258" text-anchor="middle" font-size="27">VIRASAT</text>
+          <text class="tag" x="154" y="283" text-anchor="middle" font-size="10.5">WEAR YOUR HERITAGE</text>
+        </svg>
+        <p class="cap">1 · Nishan</p>
+      </div>
+
+      <!-- 2 · THE SEAL: for labels, tags and stamps -->
+      <div class="tile" data-id="seal">
+        <svg viewBox="0 0 300 300" aria-label="Virasat seal logo">
+          <defs>
+            <linearGradient id="kesri2-ID" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f2a640"/><stop offset=".55" stop-color="#e48a24"/><stop offset="1" stop-color="#c96a17"/>
+            </linearGradient>
+            <path id="arc-top-ID" d="M40 150A110 110 0 0 1 260 150"/>
+            <path id="arc-bot-ID" d="M27 150A123 123 0 0 0 273 150"/>
+          </defs>
+          <circle cx="150" cy="150" r="138" fill="none" stroke="var(--gold)" stroke-width="2.4"/>
+          <circle cx="150" cy="150" r="131" fill="none" stroke="var(--gold)" stroke-width=".9"/>
+          <circle cx="150" cy="150" r="86" fill="none" stroke="var(--gold)" stroke-width=".9"/>
+          <circle cx="150" cy="150" r="80" fill="none" stroke="var(--gold)" stroke-width="2.4"/>
+          <text class="ring-text" font-size="22"><textPath href="#arc-top-ID" startOffset="50%" text-anchor="middle">VIRASAT</textPath></text>
+          <text class="ring-pa" font-size="21" dy="0"><textPath href="#arc-bot-ID" startOffset="50%" text-anchor="middle" >ਵਿਰਾਸਤ</textPath></text>
+          <path d="M40 150l6-6 6 6-6 6Z M248 150l6-6 6 6-6 6Z" fill="var(--gold)"/>
+          <!-- small nishan in the middle -->
+          <rect x="114" y="98" width="4" height="108" rx="2" fill="var(--pole)"/>
+          <path d="M116 86L121 97L116 101L111 97Z" fill="var(--pole)"/>
+          <path d="M118 106C140 102 166 116 204 132C166 140 140 160 118 158Z" fill="url(#kesri2-ID)"/>
+          <path d="M118 106L126 105.4V158.4L118 158Z" fill="var(--letter)" opacity=".85"/>
+          <text class="pa" x="156" y="140" text-anchor="middle" font-size="22">ਵ</text>
+        </svg>
+        <p class="cap">2 · Seal</p>
+      </div>
+
+      <!-- 3 · THE MARK: pennant alone, for the website icon and social media -->
+      <div class="tile" data-id="mark">
+        <svg viewBox="0 0 300 300" aria-label="Virasat mark">
+          <defs>
+            <linearGradient id="kesri3-ID" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f2a640"/><stop offset=".55" stop-color="#e48a24"/><stop offset="1" stop-color="#c96a17"/>
+            </linearGradient>
+          </defs>
+          <rect x="74" y="34" width="9" height="236" rx="4" fill="var(--pole)"/>
+          <path d="M78.5 6L88 28L78.5 37L69 28Z" fill="var(--pole)"/>
+          <path d="M83 48C126 38 176 74 262 112C176 132 126 186 83 182Z" fill="url(#kesri3-ID)"/>
+          <path d="M83 48C89 47 94 47 98 47V182.6C93 182.3 88 182 83 182Z" fill="var(--letter)" opacity=".85"/>
+          <text class="pa" x="160" y="140" text-anchor="middle" font-size="70" transform="rotate(5 160 120)">ਵ</text>
+        </svg>
+        <p class="cap">3 · Mark (icon)</p>
+      </div>
+    </template>
+
+    <div class="row night"></div>
+    <div class="row day"></div>
+    <p class="note">Top row: night colours. Bottom row: day colours. Shape and kesri colour come from the pennant of the Sarkar-e-Khalsa; its sacred emblem and inscription are not used.</p>
+  </div>
+
+  <script>
+    let n = 0;
+    const tpl = document.getElementById("logos").innerHTML;
+    document.querySelectorAll(".row").forEach(row => { row.innerHTML = tpl.replaceAll("-ID", "-" + n++); });
+    // export: ?only=nishan&theme=night[&bg=1]
+    const q = new URLSearchParams(location.search);
+    if (q.get("only")) {
+      document.body.classList.add("only");
+      if (q.get("bg")) document.body.classList.add("with-bg");
+      document.querySelector(`.row.${q.get("theme") || "night"} .tile[data-id="${q.get("only")}"]`).classList.add("show");
+    }
+  </script>
+</body>
+</html>
