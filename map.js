@@ -262,11 +262,11 @@ const DOABS = [
     <rect x="-112" y="-70" width="224" height="140" fill="#120d08" stroke="#c99a45" stroke-opacity=".7"/>
     <rect x="-106" y="-64" width="212" height="128" fill="none" stroke="#c99a45" stroke-opacity=".3"/>
     <path d="M-16-64L0-74 16-64" fill="#120d08" stroke="#c99a45" stroke-opacity=".7"/>
-    <text text-anchor="middle" y="-30" style="font-family:var(--pa);font-weight:800;font-size:19px;fill:#e6c27a">ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ</text>
-    <text text-anchor="middle" y="-4" style="font-family:var(--inscription);font-weight:700;font-size:14px;letter-spacing:.24em;fill:#f0e4cc">SARKAR-E-KHALSA</text>
+    <text text-anchor="middle" y="-30" style="font-family:var(--pa);font-weight:800;font-size:19px;fill:var(--gold)">ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ</text>
+    <text text-anchor="middle" y="-4" style="font-family:var(--inscription);font-weight:700;font-size:14px;letter-spacing:.24em;fill:var(--ink)">SARKAR-E-KHALSA</text>
     <path d="M-60 10H-8M8 10H60" stroke="#c99a45" stroke-opacity=".5"/><path d="M0 5L5 10 0 15-5 10Z" fill="#c99a45"/>
-    <text text-anchor="middle" y="32" style="font-family:var(--serif);font-style:italic;font-size:12.5px;fill:rgba(240,228,204,.7)">at the passing of Maharaja Ranjit Singh</text>
-    <text text-anchor="middle" y="50" style="font-family:var(--inscription);font-size:11px;letter-spacing:.3em;fill:#c99a45">27 JUNE 1839</text>
+    <text text-anchor="middle" y="32" style="font-family:var(--serif);font-style:italic;font-size:12.5px;fill:var(--ink-dim)">at the passing of Maharaja Ranjit Singh</text>
+    <text text-anchor="middle" y="50" style="font-family:var(--inscription);font-size:11px;letter-spacing:.3em;fill:var(--gold)">27 JUNE 1839</text>
   </g>
   <g class="fade-in" style="--d:1.5s" transform="translate(${f(1046 - km)} 900)">
     <rect width="${f(km / 2)}" height="5" fill="#c99a45" opacity=".8"/><rect x="${f(km / 2)}" width="${f(km / 2)}" height="5" fill="none" stroke="#c99a45" stroke-opacity=".8"/>

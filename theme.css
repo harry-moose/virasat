@@ -1,0 +1,125 @@
+/* ============================================================
+   VIRASAT — the switch, and the day theme
+   Night is the site's own palette (styles.css). Day turns it into
+   sunlit sandstone and old parchment.
+   ============================================================ */
+
+/* ---------- the switch ---------- */
+.nav-links { margin-left: auto; }
+.theme-toggle {
+  position: relative; flex: none; margin-left: 34px; width: 60px; height: 30px; padding: 0 7px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: transparent; border: 1px solid rgba(201,154,69,.45); border-radius: 30px; cursor: pointer;
+  color: var(--ink-dim); transition: border-color .3s;
+}
+.theme-toggle:hover { border-color: var(--gold); }
+.theme-toggle svg { position: relative; z-index: 1; width: 14px; height: 14px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; transition: color .4s; }
+.tt-moon svg { fill: currentColor; stroke: none; }
+.tt-knob {
+  position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  background: linear-gradient(180deg, #d9ae5c, #b3843a); transition: transform .45s var(--ease);
+}
+.theme-toggle .tt-moon { color: #1a120b; }
+[data-theme="day"] .tt-knob { transform: translateX(30px); }
+[data-theme="day"] .theme-toggle .tt-moon { color: var(--ink-dim); }
+[data-theme="day"] .theme-toggle .tt-sun { color: #2b1d12; }
+@media (max-width: 860px) {
+  .theme-toggle { margin-left: auto; margin-right: 16px; }
+}
+
+/* a gentle cross-fade only while switching */
+.theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
+  transition: background-color .6s ease, color .6s ease, border-color .6s ease, fill .6s ease, stroke .6s ease, stop-color .6s ease !important;
+}
+
+/* ============================================================
+   DAY
+   ============================================================ */
+[data-theme="day"] {
+  --bg: #f3eadb;
+  --bg-2: #eadfca;
+  --fort: #e2d3b6;
+  --line: rgba(52, 32, 18, 0.14);
+  --ink: #2b1d12;
+  --ink-dim: rgba(43, 29, 18, 0.72);
+  --gold: #946318;
+  --gold-soft: rgba(148, 99, 24, 0.22);
+  color-scheme: light;
+}
+[data-theme="day"] body::after { opacity: .05; }
+[data-theme="day"] .nav.scrolled,
+[data-theme="day"] .sub-page .nav { background: rgba(243, 234, 219, .96); }
+[data-theme="day"] .btn-gold { color: #24160b; }
+[data-theme="day"] .btn-ghost { border-color: rgba(148, 99, 24, .5); }
+
+/* ---------- the fort by day ---------- */
+[data-theme="day"] .fort-stage { background: #cfe0e6; }
+[data-theme="day"] #sky stop:nth-child(1) { stop-color: #7eaed1; }
+[data-theme="day"] #sky stop:nth-child(2) { stop-color: #b5d1de; }
+[data-theme="day"] #sky stop:nth-child(3) { stop-color: #ecdbb8; }
+[data-theme="day"] #sky stop:nth-child(4) { stop-color: #f1cb92; }
+[data-theme="day"] #horizon stop { stop-color: #fff2d2; }
+[data-theme="day"] #stars { display: none; }
+[data-theme="day"] #moon stop:nth-child(1) { stop-color: #fffdf0; }
+[data-theme="day"] #moon stop:nth-child(2) { stop-color: #fff3c2; }
+[data-theme="day"] #moon stop:nth-child(3) { stop-color: #ffe08a; }
+[data-theme="day"] #moon-glow stop:nth-child(1) { stop-color: #fff6cf; stop-opacity: .75; }
+/* distant palace in the haze, the fort in red sandstone */
+[data-theme="day"] .fort-layer g[fill="#22170f"], [data-theme="day"] #m-back path { fill: #d3a989; }
+[data-theme="day"] .fort-layer g[fill="#0a0705"], [data-theme="day"] #m-front path { fill: #9c4a2e; }
+[data-theme="day"] #gate-doors [stroke="#0a0705"] { stroke: #5a2814; }
+[data-theme="day"] #gate-glow stop:nth-child(1) { stop-color: #fff6dc; }
+[data-theme="day"] #gate-glow stop:nth-child(2) { stop-color: #eebd76; }
+[data-theme="day"] .fort-layer g[fill="#e8a24e"] { fill: #4a2112; }   /* windows are dark openings by day */
+[data-theme="day"] .fort-layer text { fill: #fbe5b0; }
+[data-theme="day"] .fort-layer rect[stroke="#c99a45"] { stroke: #fbe5b0; }
+[data-theme="day"] .fort-scrim { background: linear-gradient(to top, rgba(243,234,219,.55), rgba(243,234,219,0) 30%); }
+[data-theme="day"] .hero-inner h1, [data-theme="day"] .fort-beat h2 { text-shadow: 0 2px 30px rgba(255,248,235,.75); }
+
+/* ---------- collection + modal ---------- */
+[data-theme="day"] .card-art { background: var(--jali), radial-gradient(ellipse 70% 55% at 50% 60%, #efe1c4, #dcc7a2 75%); }
+[data-theme="day"] .card-art > svg:first-child, [data-theme="day"] .card-art > img { filter: drop-shadow(0 22px 24px rgba(60,35,15,.35)); }
+[data-theme="day"] .card-tag { background: rgba(243,234,219,.92); }
+[data-theme="day"] .modal-art { background: var(--jali), radial-gradient(ellipse 70% 60% at 50% 50%, #efe1c4, var(--bg) 80%); }
+[data-theme="day"] .modal-art svg, [data-theme="day"] .modal-art img { filter: drop-shadow(0 26px 30px rgba(60,35,15,.35)); }
+[data-theme="day"] .modal::backdrop { background: rgba(43,29,18,.55); }
+
+/* ---------- the closing doors: wooden gates in a sandstone wall ---------- */
+[data-theme="day"] .door-stage {
+  background:
+    repeating-linear-gradient(0deg, rgba(110,50,25,.16) 0 2px, transparent 2px 26px),
+    linear-gradient(180deg, #e2b892, #d6a47c 60%, #c9946c);
+}
+[data-theme="day"] .door-plaque { border-color: rgba(90,45,15,.45); color: #6e420f; }
+[data-theme="day"] .door-line { stroke: #6e420f; }
+[data-theme="day"] .footer-links a, [data-theme="day"] .footer-meta, [data-theme="day"] .footer-copy { color: rgba(43,29,18,.8); }
+
+/* ---------- the map on parchment ---------- */
+[data-theme="day"] .map-frame { background: linear-gradient(#efe3cb, #e4d4b5); border-color: rgba(148,99,24,.55); }
+[data-theme="day"] .map-tools { background: rgba(243,234,219,.94); }
+[data-theme="day"] #paper stop:nth-child(1) { stop-color: #f7eed9; }
+[data-theme="day"] #paper stop:nth-child(2) { stop-color: #eddcba; }
+[data-theme="day"] #paper stop:nth-child(3) { stop-color: #d9c096; }
+[data-theme="day"] #map path[stroke="rgba(240,228,204,.30)"] { stroke: rgba(70,42,20,.42); }
+[data-theme="day"] #map path[stroke="rgba(240,228,204,.14)"] { stroke: rgba(70,42,20,.2); }
+[data-theme="day"] #map path[stroke="#d9b26a"] { stroke: #8a5a17; }
+[data-theme="day"] #map path[stroke="#7fa9a3"] { stroke: #3d7d84; }
+[data-theme="day"] #map [fill="#120d08"] { fill: #f7eed9; }
+[data-theme="day"] #map [stroke="#e6c27a"] { stroke: #8a5a17; }
+[data-theme="day"] #map [fill="#f3d99a"], [data-theme="day"] #map [fill="#e6c27a"] { fill: #8a5a17; }
+[data-theme="day"] #map [fill="#f0e4cc"] { fill: #2b1d12; }
+[data-theme="day"] #map [stroke="rgba(240,228,204,.55)"] { stroke: rgba(43,29,18,.6); }
+[data-theme="day"] .lbl { stroke: #f2e6cd; }
+[data-theme="day"] .lbl-capital { fill: #6e420f; }
+[data-theme="day"] .lbl-out { fill: rgba(43,29,18,.6); }
+[data-theme="day"] .lbl-out .pa { fill: rgba(148,99,24,.7); }
+[data-theme="day"] .region { fill: rgba(43,29,18,.34); }
+[data-theme="day"] .region-out { fill: rgba(43,29,18,.26); }
+[data-theme="day"] .region-sub, [data-theme="day"] .range { fill: rgba(43,29,18,.4); }
+[data-theme="day"] .doab { fill: rgba(130,85,20,.7); }
+[data-theme="day"] .river-lbl { fill: #2f6c73; stroke: #f2e6cd; }
+[data-theme="day"] .tick { fill: rgba(130,85,20,.75); }
+[data-theme="day"] .k-border { border-top-color: #8a5a17; }
+[data-theme="day"] .k-river { background: #3d7d84; }
+[data-theme="day"] .k-city { background: radial-gradient(var(--ink) 0 2.5px, transparent 3px); }
+[data-theme="day"] .door-run .footer-brand span { color: #6e420f; }
