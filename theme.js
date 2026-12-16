@@ -8,6 +8,12 @@
   const root = document.documentElement;
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
+  // a link can ask for a theme: virasatpanjab.com/?theme=day
+  const asked = new URLSearchParams(location.search).get("theme");
+  if (asked === "day" || asked === "night") {
+    saved = asked;
+    try { localStorage.setItem(KEY, asked); } catch (e) {}
+  }
   if (saved === "day") root.dataset.theme = "day";
 
   function sync() {
