@@ -280,6 +280,8 @@ em { font-style: italic; color: var(--gold); }
 }
 .story h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.4vw, 32px); margin-bottom: 12px; }
 .story p { color: var(--ink-dim); max-width: 540px; }
+.story p + p { margin-top: 12px; }
+.story-link { margin: 16px 0 0; }
 
 /* ---------- ABOUT (jharokha window) ---------- */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
