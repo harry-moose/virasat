@@ -104,6 +104,10 @@
 .map-disclaimer { padding-top: 6px; font-style: normal; font-family: var(--sans); font-size: 12.5px; max-width: 760px; }
 .map-disclaimer strong { color: var(--gold); font-weight: 600; }
 
+.map-note em { color: var(--ink-dim); }
+.map-ref { color: var(--gold); font-style: normal; font-family: var(--sans); font-size: 12.5px; white-space: nowrap; border-bottom: 1px solid rgba(201,154,69,.4); }
+.map-ref:hover { color: var(--ink); border-color: var(--ink); }
+
 /* ---------- more to come ---------- */
 .map-more { --section-bg: var(--bg-2); background: var(--bg-2); margin-top: clamp(70px, 9vw, 120px); text-align: center; }
 .map-more h2 { margin-bottom: 18px; }
