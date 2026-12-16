@@ -1,0 +1,7 @@
+/* ============================================================
+   VIRASAT — shared bits for the extra pages (map, phulkari, …)
+   ============================================================ */
+.nav-links a[aria-current="page"] { color: var(--gold); }
+.sub-page .nav { background: rgba(16, 12, 8, 0.94); border-bottom: 1px solid var(--gold-soft); padding-block: 14px; }
+.page-foot { text-align: center; padding: 56px var(--gutter) 48px; background: var(--fort); border-top: 1px solid var(--gold-soft); }
+.page-foot .footer-copy { color: var(--ink-dim); }

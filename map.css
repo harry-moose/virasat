@@ -1,8 +1,6 @@
 /* ============================================================
    VIRASAT — the map page
    ============================================================ */
-.nav-links a[aria-current="page"] { color: var(--gold); }
-.map-body .nav { background: rgba(16, 12, 8, 0.94); border-bottom: 1px solid var(--gold-soft); padding-block: 14px; }
 
 .map-head { padding: clamp(120px, 16vw, 170px) var(--gutter) clamp(28px, 4vw, 44px); max-width: 980px; }
 .map-head h1 {
@@ -113,8 +111,6 @@
 .map-more h2 { margin-bottom: 18px; }
 .map-more p:not(.eyebrow) { max-width: 520px; margin: 0 auto 32px; color: var(--ink-dim); }
 
-.page-foot { text-align: center; padding: 56px var(--gutter) 48px; background: var(--fort); border-top: 1px solid var(--gold-soft); }
-.page-foot .footer-copy { color: var(--ink-dim); }
 
 /* ---------- inside the SVG ---------- */
 #map text { pointer-events: none; }
