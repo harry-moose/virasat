@@ -101,6 +101,9 @@
 .k-river { width: 26px; height: 2px; background: #7fa9a3; border-radius: 2px; }
 .map-note { padding: 14px var(--gutter) 0; color: var(--ink-dim); font-size: 13px; font-style: italic; font-family: var(--serif); }
 
+.map-disclaimer { padding-top: 6px; font-style: normal; font-family: var(--sans); font-size: 12.5px; max-width: 760px; }
+.map-disclaimer strong { color: var(--gold); font-weight: 600; }
+
 /* ---------- more to come ---------- */
 .map-more { --section-bg: var(--bg-2); background: var(--bg-2); margin-top: clamp(70px, 9vw, 120px); text-align: center; }
 .map-more h2 { margin-bottom: 18px; }
