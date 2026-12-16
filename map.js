@@ -41,7 +41,11 @@ const PLACES = [
   { name: "Kangra", pa: "ਕਾਂਗੜਾ", lat: 32.10, lon: 76.27, type: "fort", at: "r", when: "Taken 1809",
     note: "One of the oldest hill forts in India. It came under Sikh control in 1809, bringing the Kangra hills into the empire." },
 
+  { name: "Skardu", pa: "ਸਕਰਦੂ", lat: 35.30, lon: 75.63, type: "fort", at: "r", when: "Baltistan · c. 1840",
+    note: "Capital of Baltistan, high on the Indus. Walker's map draws it inside the Sikh territory; General Zorawar Singh's army took the region around 1840." },
+
   // outside the empire
+  { name: "Gilgit", pa: "ਗਿਲਗਿਤ", lat: 35.92, lon: 74.31, type: "outside", at: "l" },
   { name: "Kabul", pa: "ਕਾਬੁਲ", lat: 34.53, lon: 69.17, type: "outside", at: "b", when: "Kingdom of Afghanistan",
     note: "Capital of the Afghan kingdom. The road from Kabul through the Khyber to Peshawar was the empire's most fought-over frontier." },
   { name: "Ferozepur", pa: "ਫ਼ਿਰੋਜ਼ਪੁਰ", lat: 30.92, lon: 74.61, type: "outside", at: "b" },
@@ -66,14 +70,18 @@ const RIVERS = {
   panjnad:{ pts: [[29.35,71.1],[29.15,70.8],[28.95,70.45]] },
 };
 
-// the frontier in 1839, clockwise from the Khyber; the south-east edge follows the Sutlej
+// the frontier in 1839, clockwise from the Khyber, traced from John Walker's
+// map of the Sikh territory at the death of Ranjit Singh (1840s)
 const BORDER = [
-  [34.08,71.05],[34.45,71.35],[34.75,72.25],[35.05,72.9],[34.95,73.6],[34.75,74.3],[34.85,75.0],[34.6,75.7],
-  [34.95,76.3],[35.15,77.0],[35.6,77.8],[35.3,78.6],[34.6,79.2],[33.6,79.4],[32.7,79.0],[32.4,78.3],[32.2,77.6],
-  [32.0,77.0],[31.6,76.6],[31.3,76.5],
-  ...RIVERS.sutlej.pts.slice(5),
-  [29.15,70.8],[28.92,70.3],[29.1,69.95],[29.55,69.85],[30.2,70.05],[30.9,70.2],[31.6,70.15],[32.2,70.05],
-  [32.75,70.2],[33.2,70.55],[33.55,70.95],[33.9,71.15],
+  [33.93,71.38],[34.06,71.78],[34.64,71.75],[34.71,71.61],[34.71,71.09],[35.67,72.04],[35.86,72.7],
+  [35.76,73.46],[35.42,73.82],[35.24,74.51],[35.55,74.62],[35.74,74.74],[35.47,74.98],[35.36,75.36],
+  [35.31,75.8],[35.33,76.07],[35.19,76.54],[34.93,76.77],[34.63,77.39],[34.46,77.68],[34.55,77.92],
+  [34.52,78.27],[34.32,78.35],[33.58,78.26],[33.1,78.2],[32.5,77.98],[32.05,77.86],[31.5,77.9],
+  ...RIVERS.sutlej.pts.slice(2, 8),
+  [31.0,75.42],[30.72,75.38],[30.5,75.15],[30.48,74.88],[30.7,74.72],[30.88,74.66],   // the Lahore lands south of the Sutlej
+  ...RIVERS.sutlej.pts.slice(11),
+  [29.15,70.8],[28.92,70.3],[29.2,69.95],[29.8,69.85],[30.5,69.85],[31.3,69.9],[32.1,69.9],
+  [32.83,69.93],[33.5,70.16],[33.83,70.62],
 ];
 
 const RANGES = [
@@ -81,7 +89,7 @@ const RANGES = [
   { name: "Karakoram", at: [36.2, 76.6], rot: -14, pts: [[36.2,73.9],[35.95,75.4],[35.75,76.8],[35.4,78.1],[35.6,79.3]] },
   { name: "Himalaya", at: [33.25, 77.9], rot: -38, pts: [[34.95,73.8],[34.45,75.3],[33.85,76.3],[33.1,77.3],[32.4,78.2],[31.8,79.1]] },
   { name: "Pir Panjal", at: [33.05, 75.25], rot: -28, pts: [[33.95,73.95],[33.6,74.45],[33.35,75.05],[32.95,75.85],[32.55,76.55]] },
-  { name: "Sulaiman", at: [30.6, 69.35], rot: -84, pts: [[28.9,69.55],[29.6,69.55],[30.4,69.7],[31.3,69.8],[32.2,69.65],[32.9,69.85]] },
+  { name: "Sulaiman", at: [30.6, 69.15], rot: -84, pts: [[28.9,69.4],[29.6,69.4],[30.4,69.5],[31.3,69.6],[32.2,69.5],[32.9,69.65]] },
   { name: "Salt Range", at: [32.42, 72.55], rot: 0, small: true, pts: [[32.6,71.85],[32.75,72.6],[32.65,73.3]] },
 ];
 
@@ -90,6 +98,8 @@ const REGIONS = [
   { t: "LADAKH", lat: 34.7, lon: 77.9, rot: -10 },
   { t: "JAMMU", lat: 33.05, lon: 74.2 },
   { t: "HAZARA", lat: 34.4, lon: 73.2, small: true },
+  { t: "SWAT", lat: 35.15, lon: 72.55, small: true },
+  { t: "BALTISTAN", lat: 34.95, lon: 76.0, small: true, rot: -10 },
   { t: "DERAJAT", lat: 31.3, lon: 70.5, rot: -80, small: true },
   { t: "MULTAN", lat: 29.85, lon: 71.95, small: true },
   { t: "AFGHANISTAN", lat: 33.15, lon: 69.25, out: true, rot: -70, sub: "Durrani kingdom" },
