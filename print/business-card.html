@@ -95,11 +95,17 @@
       font-family: "Cinzel", serif; font-weight: 500; font-size: 1.55mm; letter-spacing: .36em; padding-left: .36em; color: #c9a050; }
     .front-pin .pa-mark { position: absolute; right: 7.5mm; top: 7mm; z-index: 2; font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 2.4mm; color: #c9a050; }
     /* bilingual set: same layout both sides, English and Punjabi */
-    .bi .info { top: 8mm; }
+    .bi .pinbg { position: absolute; top: 0; bottom: 0; left: 13mm; right: -13mm; z-index: 0;
+      background: #0b0907 url("pin-velvet.jpg") 50% 56% / 100% auto no-repeat; }
+    .bi .shade { position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(90deg, rgba(8,6,4,.94) 0%, rgba(8,6,4,.88) 38%, rgba(8,6,4,.5) 58%, rgba(8,6,4,.35) 72%, rgba(8,6,4,.6) 100%); }
+    .bi.card::before { display: none; }
+    .bi .info, .bi .qr, .bi .wall { z-index: 1; }
+    .bi .info { top: 11mm; }
+    .bi .orn { margin: 4mm 0 3mm; }
     .bi .brand-big { font-family: "Cinzel", serif; font-weight: 700; font-size: 4.6mm; letter-spacing: .36em; color: #ecd394; line-height: 1; }
     .bi .tagline-s { margin-top: 1.4mm; font-family: "Cinzel", serif; font-weight: 500; font-size: 1.55mm; letter-spacing: .3em; color: var(--gold); }
     .bi .name { margin-top: 4.2mm; font-size: 3.6mm; }
-    .bi .orn { margin: 2.4mm 0 2.4mm; }
     .bi.pa .brand-big { font-family: "Noto Serif Gurmukhi", serif; font-weight: 800; font-size: 5.6mm; letter-spacing: 0; }
     .bi.pa .tagline-s, .bi.pa .role { font-family: "Noto Serif Gurmukhi", serif; letter-spacing: 0; font-size: 2mm; font-weight: 600; }
     .bi.pa .name { font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 3.4mm; }
@@ -171,11 +177,11 @@
 
     <template id="side-en">
       <div class="card back bi en">
+        <div class="pinbg" aria-hidden="true"></div>
+        <div class="shade" aria-hidden="true"></div>
         <div class="info">
           <p class="brand-big">VIRASAT</p>
           <p class="tagline-s">WEAR YOUR HERITAGE</p>
-          <p class="name">Your Name</p>
-          <p class="role">FOUNDER</p>
           <svg class="orn" viewBox="0 0 132 14" aria-hidden="true"><g fill="var(--gold)"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="var(--gold)" stroke-opacity=".6"/></svg>
           <dl class="rows"><dt>WHATSAPP</dt><dd>+91 00000 00000</dd><dt>INSTAGRAM</dt><dd>@virasat</dd><dt>WEB</dt><dd>virasatpanjab.com</dd></dl>
         </div>
@@ -192,11 +198,11 @@
 
     <template id="side-pa">
       <div class="card back bi pa">
+        <div class="pinbg" aria-hidden="true"></div>
+        <div class="shade" aria-hidden="true"></div>
         <div class="info">
           <p class="brand-big">ਵਿਰਾਸਤ</p>
           <p class="tagline-s">ਆਪਣੀ ਵਿਰਾਸਤ ਪਹਿਨੋ</p>
-          <p class="name">ਤੁਹਾਡਾ ਨਾਮ</p>
-          <p class="role">ਸੰਸਥਾਪਕ</p>
           <svg class="orn" viewBox="0 0 132 14" aria-hidden="true"><g fill="var(--gold)"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="var(--gold)" stroke-opacity=".6"/></svg>
           <dl class="rows"><dt>ਵਟਸਐਪ</dt><dd>+91 00000 00000</dd><dt>ਇੰਸਟਾਗ੍ਰਾਮ</dt><dd>@virasat</dd><dt>ਵੈੱਬਸਾਈਟ</dt><dd>virasatpanjab.com</dd></dl>
         </div>
