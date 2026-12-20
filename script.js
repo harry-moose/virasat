@@ -20,8 +20,6 @@ const PRODUCTS = [
       { src: "images/products/polo-flat-front.jpg", alt: "Front of the navy polo with the chest emblem", ai: true },
       { src: "images/products/polo-real-back.jpg", alt: "Real photo: back of the polo" },
       { src: "images/products/polo-real-map.jpg", alt: "Real photo: close-up of the map print" },
-      { src: "images/products/polo-real-front.jpg", alt: "Real photo: front of the polo" },
-      { src: "images/products/polo-real-chest.jpg", alt: "Real photo: close-up of the chest emblem" },
     ],
   },
   {
