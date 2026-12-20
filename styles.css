@@ -235,6 +235,7 @@ em { font-style: italic; color: var(--gold); }
   display: grid; gap: clamp(20px, 2.6vw, 36px);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
 }
+#product-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 380px)); justify-content: center; gap: clamp(24px, 4vw, 56px); }
 .card {
   cursor: pointer; text-align: left; background: none; border: 0; color: inherit; font: inherit;
 }

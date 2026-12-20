@@ -5,7 +5,7 @@
 // Your WhatsApp number with country code, digits only (e.g. "919876543210")
 const WHATSAPP_NUMBER = "910000000000";
 
-// Products. To add a shirt, copy one block and change it.
+// Products. To add one, copy a block and change it.
 // When you have real photos, add  image: "images/your-photo.jpg"  and it will be used instead of the drawing.
 const PRODUCTS = [
   {
@@ -32,54 +32,6 @@ const PRODUCTS = [
       { src: "images/products/pin-on-polo.jpg", alt: "Nishan pin on the navy polo", ai: true },
       { src: "images/products/pin-real.jpg", alt: "Real photo: the Nishan pin" },
     ],
-  },
-  {
-    name: "Panj Aab", pa: "ਪੰਜ ਆਬ", category: "history", price: 799,
-    colour: "Black", tee: "#141210", printColour: "#c9a24a",
-    story: "Five rivers, five lines — the Jhelum, Chenab, Ravi, Beas and Sutlej drawn as one flowing mark. A tribute to the waters that gave Panjab its name.",
-    print: "rivers",
-  },
-  {
-    name: "Painti", pa: "ੳ ਅ ੲ", category: "language", price: 699,
-    colour: "Ivory", tee: "#efe7d6", printColour: "#1a1712",
-    story: "The opening letters of the Gurmukhi alphabet — the first thing every Panjabi child learns to write. Simple, bold and timeless.",
-    print: "text", printText: "ੳ ਅ ੲ", printSize: 52,
-  },
-  {
-    name: "Inquilab", pa: "ਇਨਕਲਾਬ ਜ਼ਿੰਦਾਬਾਦ", category: "history", price: 849,
-    colour: "Maroon", tee: "#5a1e1e", printColour: "#f2ebdd",
-    story: "“Long live the revolution.” The slogan made immortal by Shaheed Bhagat Singh — a reminder of courage, conviction and sacrifice.",
-    print: "stack", printLines: ["ਇਨਕਲਾਬ", "ਜ਼ਿੰਦਾਬਾਦ"], printSize: 30,
-  },
-  {
-    name: "Chardi Kala", pa: "ਚੜ੍ਹਦੀ ਕਲਾ", category: "spirit", price: 749,
-    colour: "Mustard", tee: "#c9962e", printColour: "#1a1712",
-    story: "Eternal optimism. A rising spirit in good times and bad. Perhaps the most Panjabi idea of all.",
-    print: "stack", printLines: ["ਚੜ੍ਹਦੀ", "ਕਲਾ"], printSize: 36,
-  },
-  {
-    name: "Phulkari", pa: "ਫੁਲਕਾਰੀ", category: "folk", price: 899,
-    colour: "Black", tee: "#141210", printColour: "#e0802b",
-    story: "Diamond motifs borrowed from the hand-embroidered phulkari shawls of Panjab — geometry stitched with generations of patience.",
-    print: "phulkari",
-  },
-  {
-    name: "Dhol", pa: "ਢੋਲ", category: "folk", price: 749,
-    colour: "Olive", tee: "#4a4a2c", printColour: "#f2ebdd",
-    story: "The heartbeat of every Panjabi celebration. When the dhol starts, nobody stays seated.",
-    print: "dhol",
-  },
-  {
-    name: "Heer", pa: "ਹੀਰ ਰਾਂਝਾ", category: "folk", price: 799,
-    colour: "Ivory", tee: "#efe7d6", printColour: "#5a1e1e",
-    story: "Waris Shah’s Heer — the great love story of Panjab, sung across both sides of the border for nearly three centuries.",
-    print: "stack", printLines: ["ਹੀਰ", "ਰਾਂਝਾ"], printSize: 38,
-  },
-  {
-    name: "Sher-e-Panjab", pa: "ਸ਼ੇਰ-ਏ-ਪੰਜਾਬ", category: "history", price: 899,
-    colour: "Black", tee: "#141210", printColour: "#c9a24a",
-    story: "Maharaja Ranjit Singh, the Lion of Panjab, who united the land into a great empire from Lahore. Strength with justice.",
-    print: "stack", printLines: ["ਸ਼ੇਰ-ਏ", "ਪੰਜਾਬ"], printSize: 32, ornament: true,
   },
 ];
 
