@@ -123,3 +123,4 @@
 [data-theme="day"] .k-river { background: #3d7d84; }
 [data-theme="day"] .k-city { background: radial-gradient(var(--ink) 0 2.5px, transparent 3px); }
 [data-theme="day"] .door-run .footer-brand span { color: #6e420f; }
+[data-theme="day"] .gallery-main figcaption { background: rgba(243,234,219,.9); }

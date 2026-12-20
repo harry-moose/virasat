@@ -9,6 +9,33 @@ const WHATSAPP_NUMBER = "910000000000";
 // When you have real photos, add  image: "images/your-photo.jpg"  and it will be used instead of the drawing.
 const PRODUCTS = [
   {
+    name: "Sarkar-e-Khalsa Polo", pa: "ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ", category: "history", price: null, isNew: true,
+    colour: "Navy with yellow tipping",
+    story: "A navy piqué polo with yellow tipping on the collar and sleeves. On the chest, the pennant of the Sarkar-e-Khalsa with the years ੧੭੯੯–੧੮੪੯. On the back, a map of the Kingdom of Lahore in the last years of Sikh rule.",
+    details: [["Colour", "Navy · yellow tipping"], ["Style", "Piqué polo, short sleeve"], ["Print", "Chest emblem · back map"]],
+    images: [
+      { src: "images/products/polo-model-back.jpg", alt: "Sarkar-e-Khalsa polo, back with the map, worn at a fort gateway", ai: true },
+      { src: "images/products/polo-model-front.jpg", alt: "Sarkar-e-Khalsa polo worn in a sandstone fort courtyard", ai: true },
+      { src: "images/products/polo-flat-back.jpg", alt: "Back of the polo with the Sarkar-e-Khalsa map", ai: true },
+      { src: "images/products/polo-flat-front.jpg", alt: "Front of the navy polo with the chest emblem", ai: true },
+      { src: "images/products/polo-real-back.jpg", alt: "Real photo: back of the polo" },
+      { src: "images/products/polo-real-map.jpg", alt: "Real photo: close-up of the map print" },
+      { src: "images/products/polo-real-front.jpg", alt: "Real photo: front of the polo" },
+      { src: "images/products/polo-real-chest.jpg", alt: "Real photo: close-up of the chest emblem" },
+    ],
+  },
+  {
+    name: "Nishan Pin", pa: "ਨਿਸ਼ਾਨ", category: "accessories", price: null, isNew: true,
+    colour: "Gold finish",
+    story: "A gold-finish enamel lapel pin in the shape of the pennant flown by Maharaja Ranjit Singh's Sarkar-e-Khalsa, with its inscription and emblem in black. Wear it on a collar, a jacket or a bag.",
+    details: [["Finish", "Gold, black enamel"], ["Type", "Lapel pin"], ["Pairs with", "The Sarkar-e-Khalsa Polo"]],
+    images: [
+      { src: "images/products/pin-velvet.jpg", alt: "Gold Nishan pin on black velvet", ai: true },
+      { src: "images/products/pin-on-polo.jpg", alt: "Nishan pin on the navy polo", ai: true },
+      { src: "images/products/pin-real.jpg", alt: "Real photo: the Nishan pin" },
+    ],
+  },
+  {
     name: "Panj Aab", pa: "ਪੰਜ ਆਬ", category: "history", price: 799,
     colour: "Black", tee: "#141210", printColour: "#c9a24a",
     story: "Five rivers, five lines — the Jhelum, Chenab, Ravi, Beas and Sutlej drawn as one flowing mark. A tribute to the waters that gave Panjab its name.",
@@ -58,7 +85,7 @@ const PRODUCTS = [
   },
 ];
 
-const CATEGORY_LABEL = { history: "History", language: "Language", folk: "Folk & Music", spirit: "Spirit" };
+const CATEGORY_LABEL = { history: "History", language: "Language", folk: "Folk & Music", spirit: "Spirit", accessories: "Accessories" };
 
 /* ============================================================
    T-shirt drawing (placeholder until real photos are added)
@@ -126,26 +153,26 @@ function teeSVG(p) {
   </svg>`;
 }
 
+const firstPhoto = p => (p.images && p.images[0]) || (p.image && { src: p.image, alt: p.name });
 function productVisual(p) {
-  return p.image
-    ? `<img src="${p.image}" alt="${p.name} T-shirt" loading="lazy" style="width:100%;height:100%;object-fit:cover">`
-    : teeSVG(p);
+  const ph = firstPhoto(p);
+  return ph ? `<img src="${ph.src}" alt="${ph.alt}" loading="lazy">` : teeSVG(p);
 }
 
 /* ============================================================
    Page behaviour
    ============================================================ */
-const rupee = n => "₹" + n.toLocaleString("en-IN");
+const rupee = n => (n == null ? "Price on request" : "₹" + n.toLocaleString("en-IN"));
 const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 // Grid
 const grid = document.getElementById("product-grid");
 grid.innerHTML = PRODUCTS.map((p, i) => `
   <button class="card reveal" data-cat="${p.category}" data-index="${i}" aria-label="View ${p.name}">
-    <div class="card-art">
+    <div class="card-art${firstPhoto(p) ? " photo" : ""}">
       ${productVisual(p)}
       <svg class="arch-line" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M0 125V48C0 22 32 10 50 0C68 10 100 22 100 48V125" vector-effect="non-scaling-stroke"/></svg>
-      <span class="card-tag">${CATEGORY_LABEL[p.category]}</span>
+      <span class="card-tag">${p.isNew ? "New · " : ""}${CATEGORY_LABEL[p.category]}</span>
     </div>
     <div class="card-info">
       <div><div class="card-name">${p.name}</div><div class="card-pa">${p.pa}</div></div>
@@ -169,14 +196,31 @@ const modal = document.getElementById("product-modal");
 const $ = id => document.getElementById(id);
 function openProduct(i) {
   const p = PRODUCTS[i];
-  $("modal-art").innerHTML = productVisual(p);
+  const art = $("modal-art"), photos = p.images || (p.image ? [{ src: p.image, alt: p.name }] : null);
+  art.classList.toggle("photo", !!photos);
+  if (photos) {
+    art.innerHTML = `<figure class="gallery-main"><img alt=""><figcaption></figcaption></figure>
+      ${photos.length > 1 ? `<div class="gallery-thumbs">${photos.map((ph, k) =>
+        `<button type="button" data-k="${k}" aria-label="Photo ${k + 1}"><img src="${ph.src}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}`;
+    const show = k => {
+      const ph = photos[k], img = art.querySelector(".gallery-main img");
+      img.src = ph.src; img.alt = ph.alt;
+      art.querySelector("figcaption").textContent = ph.ai ? "AI-styled photo" : "Real photo";
+      art.querySelectorAll(".gallery-thumbs button").forEach((b, j) => b.classList.toggle("on", j === k));
+    };
+    art.querySelectorAll(".gallery-thumbs button").forEach(b => b.addEventListener("click", () => show(+b.dataset.k)));
+    show(0);
+  } else {
+    art.innerHTML = productVisual(p);
+  }
+  const rows = p.details || [["Colour", p.colour], ["Fabric", "100% Cotton, 180 GSM"], ["Sizes", "S · M · L · XL · XXL"]];
+  $("modal-meta").innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join("");
   $("modal-cat").textContent = CATEGORY_LABEL[p.category];
   $("modal-title").textContent = p.name;
   $("modal-pa").textContent = p.pa;
   $("modal-price").textContent = rupee(p.price);
   $("modal-story").textContent = p.story;
-  $("modal-colour").textContent = p.colour;
-  $("modal-ask").href = waLink(`Hi Virasat! I'd like to know more about the "${p.name}" T-shirt (${p.colour}).`);
+  $("modal-ask").href = waLink(`Hi Virasat! I'd like to know more about the "${p.name}" (${p.colour}).`);
   modal.showModal();
 }
 window.openProduct = openProduct; // used by the hall's mannequins too
