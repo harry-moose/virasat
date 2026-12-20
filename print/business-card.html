@@ -19,6 +19,12 @@
        ============================================================ */
     :root { --bleed: 3mm; --w: 95mm; --h: 57mm; }
     .night { --bg: #100c08; --bg2: #18110b; --wall: #1f160e; --ink: #f0e4cc; --dim: rgba(240,228,204,.66); --gold: #c99a45; --gold-hi: #e6c27a; --line: rgba(201,154,69,.35); --tile: #f3eadb; }
+    .gold  { --bg: #0b0907; --bg2: #120e0a; --wall: #b8893a; --ink: #ecd394; --dim: rgba(222,186,112,.72); --gold: #c9a050; --gold-hi: #e8cc85; --line: rgba(212,175,106,.55); --tile: #dcb86c; }
+    .gold.card::before { opacity: .3; }
+    .gold.back .wall { height: 5.8mm !important; }
+    .gold .name { color: #f1dca3; }
+    .gold .rows dd { color: #e3c787; }
+    .gold .qr-tile { background: linear-gradient(135deg, #b8893a, #ecd08a 45%, #c79a48 70%, #e8cc85); border-color: #e8cc85; }
     .day   { --bg: #f3eadb; --bg2: #ece0c8; --wall: #a24f33; --ink: #2b1d12; --dim: rgba(43,29,18,.72); --gold: #8f5f1c; --gold-hi: #8f5f1c; --line: rgba(143,95,28,.4); --tile: #fbf6ec; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -140,6 +146,37 @@
       </div>
     </template>
 
+    <template id="front-gold">
+      <div class="card front">
+        <svg viewBox="0 0 950 570" style="position:absolute;inset:0;width:100%;height:100%" aria-label="Virasat">
+          <defs>
+            <linearGradient id="foil-ID" gradientUnits="userSpaceOnUse" x1="150" y1="60" x2="800" y2="520">
+              <stop offset="0" stop-color="#8a6424"/><stop offset=".3" stop-color="#ecd08a"/><stop offset=".5" stop-color="#b8893a"/>
+              <stop offset=".72" stop-color="#f5df9e"/><stop offset="1" stop-color="#94692a"/>
+            </linearGradient>
+          </defs>
+          <!-- double frame with diamond corners -->
+          <rect x="82" y="82" width="786" height="406" fill="none" stroke="url(#foil-ID)" stroke-width="2.2"/>
+          <rect x="94" y="94" width="762" height="382" fill="none" stroke="url(#foil-ID)" stroke-width=".8"/>
+          <g fill="url(#foil-ID)">
+            <path d="M82 70l12 12-12 12-12-12Z M868 70l12 12-12 12-12-12Z M82 476l12 12-12 12-12-12Z M868 476l12 12-12 12-12-12Z"/>
+          </g>
+          <!-- the nishan, in gold -->
+          <g transform="translate(291 92) scale(1.16)">
+            <rect x="52" y="34" width="5" height="186" rx="2" fill="url(#foil-ID)"/>
+            <path d="M54.5 14L61 30L54.5 36L48 30Z" fill="url(#foil-ID)"/>
+            <path d="M57 44C104 34 160 66 268 104C162 122 104 168 57 164Z" fill="url(#foil-ID)"/>
+            <path d="M57 44C63 43 68 43 72 43V164.5C67 164.2 62 164 57 164Z" fill="#0b0907" opacity=".5"/>
+            <text x="136" y="117" text-anchor="middle" font-size="34" transform="rotate(5 136 108)" font-family="Noto Serif Gurmukhi, serif" font-weight="800" fill="#0b0907">ਵਿਰਾਸਤ</text>
+          </g>
+          <text x="489" y="398" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="38" letter-spacing="15" fill="#e2c47f">VIRASAT</text>
+          <path d="M370 420H452M498 420H580" stroke="url(#foil-ID)" stroke-width="1"/><path d="M475 413l7 7-7 7-7-7Z" fill="url(#foil-ID)"/>
+          <text x="478" y="446" text-anchor="middle" font-family="Cinzel, serif" font-weight="500" font-size="13.5" letter-spacing="5" fill="#c9a050">WEAR YOUR HERITAGE</text>
+        </svg>
+        <div class="safe"></div>
+      </div>
+    </template>
+
     <template id="back">
       <div class="card back">
         <div class="info">
@@ -159,7 +196,7 @@
           <p>Scan to see<br>the collection</p>
         </div>
         <div class="wall" style="height:3.2mm">
-          <svg viewBox="0 0 950 32" aria-hidden="true">
+          <svg viewBox="0 0 950 32" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
             <path class="wallpath" data-h="32" fill="var(--wall)"/>
           </svg>
         </div>
@@ -168,6 +205,7 @@
     </template>
 
     <div class="pair" data-set="night"></div>
+    <div class="pair" data-set="gold"></div>
     <div class="pair" data-set="day"></div>
 
     <p class="note">Pink line = where the card is cut (trim). Blue dashed line = safe area; keep all text inside it. Everything beyond the pink line is <b>bleed</b> and gets cut off. The guides are not printed.</p>
@@ -184,11 +222,11 @@
       wrap.firstElementChild.classList.add(theme);
       return wrap;
     };
-    for (const theme of ["night", "day"]) {
+    for (const theme of ["gold", "night", "day"]) {
       const pair = document.querySelector(`.pair[data-set="${theme}"]`);
       for (const side of ["front", "back"]) {
         const fig = document.createElement("figure");
-        fig.append(make(side, theme));
+        fig.append(make(theme === "gold" && side === "front" ? "front-gold" : side, theme));
         const cap = document.createElement("figcaption");
         cap.textContent = `${theme} · ${side}`;
         fig.append(cap);
@@ -207,7 +245,7 @@
     });
     // ?print=night or ?print=day → only that set, ready for PDF
     const p = new URLSearchParams(location.search).get("print");
-    if (p) document.body.classList.add("print-" + p);
+    if (p) document.querySelectorAll(".pair").forEach(el => { if (el.dataset.set !== p) el.remove(); });
   </script>
 </body>
 </html>
