@@ -16,16 +16,16 @@ const PRODUCTS = [
     story: "A navy piqué polo with yellow tipping on the collar and sleeves. On the chest, the pennant of the Sarkar-e-Khalsa with the years ੧੭੯੯–੧੮੪੯. On the back, a map of the Kingdom of Lahore in the last years of Sikh rule.",
     details: [["Colour", "Navy · yellow tipping"], ["Style", "Piqué polo, short sleeve"], ["Print", "Chest emblem · back map"], ["Sizes", "26 – 44"]],
     images: [
-      { src: "images/products/polo-1-front.jpg", alt: "Sarkar-e-Khalsa polo, front, worn by our model" },
-      { src: "images/products/polo-2-back.jpg", alt: "Back of the polo with the Sarkar-e-Khalsa map" },
-      { src: "images/products/polo-3-arms.jpg", alt: "The polo worn with arms crossed" },
-      { src: "images/products/polo-4-side.jpg", alt: "Side view of the polo and its chest emblem" },
-      { src: "images/products/polo-5-profile.jpg", alt: "Profile view of the polo" },
-      { src: "images/products/polo-6-back-turban.jpg", alt: "Back of the polo, the map print in movement" },
-      { src: "images/products/polo-7-emblem.jpg", alt: "Close-up of the chest emblem and collar tipping" },
-      { src: "images/products/polo-real-map.jpg", alt: "Close-up of the Sarkar-e-Khalsa map print" },
-      { src: "images/products/polo-8-flat-back.jpg", alt: "The polo laid flat, back" },
-      { src: "images/products/polo-9-flat-front.jpg", alt: "The polo on a hanger, front" },
+      { src: "images/products/polo-7-emblem.jpg", bg: "#f3f6eb", alt: "Close-up of the chest emblem and collar tipping" },
+      { src: "images/products/polo-1-front.jpg", bg: "#f9fcf1", alt: "Sarkar-e-Khalsa polo, front, worn by our model" },
+      { src: "images/products/polo-2-back.jpg", bg: "#e6eee1", alt: "Back of the polo with the Sarkar-e-Khalsa map" },
+      { src: "images/products/polo-3-arms.jpg", bg: "#f4f8eb", alt: "The polo worn with arms crossed" },
+      { src: "images/products/polo-4-side.jpg", bg: "#ecf0e3", alt: "Side view of the polo and its chest emblem" },
+      { src: "images/products/polo-5-profile.jpg", bg: "#f4f7ea", alt: "Profile view of the polo" },
+      { src: "images/products/polo-6-back-turban.jpg", bg: "#d5d7cc", alt: "Back of the polo, the map print in movement" },
+      { src: "images/products/polo-real-map.jpg", bg: "#1a203a", alt: "Close-up of the Sarkar-e-Khalsa map print" },
+      { src: "images/products/polo-8-flat-back.jpg", bg: "#fefffd", alt: "The polo laid flat, back" },
+      { src: "images/products/polo-9-flat-front.jpg", bg: "#fefffd", alt: "The polo on a hanger, front" },
     ],
   },
   {
@@ -34,9 +34,9 @@ const PRODUCTS = [
     story: "A lapel pin in pure brass, engraved with the flag of the Sarkar-e-Khalsa: the pennant flown by Maharaja Ranjit Singh, with its inscription and emblem. Wear it on a collar, a jacket or a bag.",
     details: [["Material", "Pure brass"], ["Design", "Engraved Sarkar-e-Khalsa flag"], ["Type", "Lapel pin"], ["Pairs with", "The Sarkar-e-Khalsa Polo"]],
     images: [
-      { src: "images/products/pin-velvet.jpg", alt: "Gold Nishan pin on black velvet", ai: true },
-      { src: "images/products/pin-on-polo.jpg", alt: "Nishan pin on the navy polo", ai: true },
-      { src: "images/products/pin-real.jpg", alt: "Real photo: the Nishan pin" },
+      { src: "images/products/pin-velvet.jpg", bg: "#130f0a", alt: "Gold Nishan pin on black velvet", ai: true },
+      { src: "images/products/pin-on-polo.jpg", bg: "#e9e4dc", alt: "Nishan pin on the navy polo", ai: true },
+      { src: "images/products/pin-real.jpg", bg: "#bcb1a8", alt: "Real photo: the Nishan pin" },
     ],
   },
 ];
@@ -114,6 +114,10 @@ function productVisual(p) {
   const ph = firstPhoto(p);
   return ph ? `<img src="${ph.src}" alt="${ph.alt}" loading="lazy">` : teeSVG(p);
 }
+function photoBg(p) {
+  const ph = firstPhoto(p);
+  return ph && ph.bg ? ` style="background:${ph.bg}"` : "";
+}
 
 /* ============================================================
    Page behaviour
@@ -130,7 +134,7 @@ const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICompone
 const grid = document.getElementById("product-grid");
 grid.innerHTML = PRODUCTS.map((p, i) => `
   <button class="card reveal" data-cat="${p.category}" data-index="${i}" aria-label="View ${p.name}">
-    <div class="card-art${firstPhoto(p) ? " photo" : ""}">
+    <div class="card-art${firstPhoto(p) ? " photo" : ""}"${photoBg(p)}>
       ${productVisual(p)}
       <svg class="arch-line" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M0 125V48C0 22 32 10 50 0C68 10 100 22 100 48V125" vector-effect="non-scaling-stroke"/></svg>
       <span class="card-tag">${p.isNew ? "New · " : ""}${CATEGORY_LABEL[p.category]}</span>
@@ -162,10 +166,11 @@ function openProduct(i) {
   if (photos) {
     art.innerHTML = `<figure class="gallery-main"><img alt=""><figcaption></figcaption></figure>
       ${photos.length > 1 ? `<div class="gallery-thumbs">${photos.map((ph, k) =>
-        `<button type="button" data-k="${k}" aria-label="Photo ${k + 1}"><img src="${ph.src}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}`;
+        `<button type="button" data-k="${k}" aria-label="Photo ${k + 1}" style="background:${ph.bg || "transparent"}"><img src="${ph.src}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}`;
     const show = k => {
       const ph = photos[k], img = art.querySelector(".gallery-main img");
       img.src = ph.src; img.alt = ph.alt;
+      art.querySelector(".gallery-main").style.background = ph.bg || "";
       art.querySelector("figcaption").textContent = ph.ai ? "AI-styled photo" : "Real photo";
       art.querySelectorAll(".gallery-thumbs button").forEach((b, j) => b.classList.toggle("on", j === k));
     };

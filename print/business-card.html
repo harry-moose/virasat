@@ -94,6 +94,18 @@
     .front-pin .pt { position: absolute; left: 0; right: 0; top: 47mm; z-index: 2; text-align: center;
       font-family: "Cinzel", serif; font-weight: 500; font-size: 1.55mm; letter-spacing: .36em; padding-left: .36em; color: #c9a050; }
     .front-pin .pa-mark { position: absolute; right: 7.5mm; top: 7mm; z-index: 2; font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 2.4mm; color: #c9a050; }
+    /* bilingual set: same layout both sides, English and Punjabi */
+    .bi .info { top: 8mm; }
+    .bi .brand-big { font-family: "Cinzel", serif; font-weight: 700; font-size: 4.6mm; letter-spacing: .36em; color: #ecd394; line-height: 1; }
+    .bi .tagline-s { margin-top: 1.4mm; font-family: "Cinzel", serif; font-weight: 500; font-size: 1.55mm; letter-spacing: .3em; color: var(--gold); }
+    .bi .name { margin-top: 4.2mm; font-size: 3.6mm; }
+    .bi .orn { margin: 2.4mm 0 2.4mm; }
+    .bi.pa .brand-big { font-family: "Noto Serif Gurmukhi", serif; font-weight: 800; font-size: 5.6mm; letter-spacing: 0; }
+    .bi.pa .tagline-s, .bi.pa .role { font-family: "Noto Serif Gurmukhi", serif; letter-spacing: 0; font-size: 2mm; font-weight: 600; }
+    .bi.pa .name { font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 3.4mm; }
+    .bi.pa .rows dt { font-family: "Noto Serif Gurmukhi", serif; letter-spacing: 0; font-size: 1.9mm; font-weight: 600; padding-top: .15mm; line-height: 1.35; }
+    .bi.pa .qr p { font-family: "Noto Serif Gurmukhi", serif; font-style: normal; font-size: 1.85mm; }
+    .bi .qr p b { display: block; margin-top: .6mm; font: 500 1.75mm "Inter", sans-serif; font-style: normal; color: var(--ink); letter-spacing: .02em; }
     /* ---------- preview page ---------- */
     .sheet { padding: 40px; display: grid; gap: 44px; justify-content: center; }
     .sheet h1 { font: 500 14px "Cinzel", serif; letter-spacing: .3em; color: #c99a45; text-align: center; }
@@ -153,6 +165,48 @@
         </div>
         <p class="wordmark">VIRASAT</p>
         <p class="tagline">Wear your heritage</p>
+        <div class="safe"></div>
+      </div>
+    </template>
+
+    <template id="side-en">
+      <div class="card back bi en">
+        <div class="info">
+          <p class="brand-big">VIRASAT</p>
+          <p class="tagline-s">WEAR YOUR HERITAGE</p>
+          <p class="name">Your Name</p>
+          <p class="role">FOUNDER</p>
+          <svg class="orn" viewBox="0 0 132 14" aria-hidden="true"><g fill="var(--gold)"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="var(--gold)" stroke-opacity=".6"/></svg>
+          <dl class="rows"><dt>WHATSAPP</dt><dd>+91 00000 00000</dd><dt>INSTAGRAM</dt><dd>@virasat</dd><dt>WEB</dt><dd>virasatpanjab.com</dd></dl>
+        </div>
+        <div class="qr">
+          <div class="qr-tile"><img src="qr-site.svg" alt="QR code: virasatpanjab.com"></div>
+          <p>Scan to visit<br>our website<b>virasatpanjab.com</b></p>
+        </div>
+        <div class="wall" style="height:3.2mm">
+          <svg viewBox="0 0 950 32" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="wallpath" data-h="32" fill="var(--wall)"/></svg>
+        </div>
+        <div class="safe"></div>
+      </div>
+    </template>
+
+    <template id="side-pa">
+      <div class="card back bi pa">
+        <div class="info">
+          <p class="brand-big">ਵਿਰਾਸਤ</p>
+          <p class="tagline-s">ਆਪਣੀ ਵਿਰਾਸਤ ਪਹਿਨੋ</p>
+          <p class="name">ਤੁਹਾਡਾ ਨਾਮ</p>
+          <p class="role">ਸੰਸਥਾਪਕ</p>
+          <svg class="orn" viewBox="0 0 132 14" aria-hidden="true"><g fill="var(--gold)"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="var(--gold)" stroke-opacity=".6"/></svg>
+          <dl class="rows"><dt>ਵਟਸਐਪ</dt><dd>+91 00000 00000</dd><dt>ਇੰਸਟਾਗ੍ਰਾਮ</dt><dd>@virasat</dd><dt>ਵੈੱਬਸਾਈਟ</dt><dd>virasatpanjab.com</dd></dl>
+        </div>
+        <div class="qr">
+          <div class="qr-tile"><img src="qr-site.svg" alt="QR code: virasatpanjab.com"></div>
+          <p>ਸਾਡੀ ਵੈੱਬਸਾਈਟ ਦੇਖਣ ਲਈ<br>ਸਕੈਨ ਕਰੋ<b>virasatpanjab.com</b></p>
+        </div>
+        <div class="wall" style="height:3.2mm">
+          <svg viewBox="0 0 950 32" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="wallpath" data-h="32" fill="var(--wall)"/></svg>
+        </div>
         <div class="safe"></div>
       </div>
     </template>
@@ -223,6 +277,7 @@
       </div>
     </template>
 
+    <div class="pair" data-set="bilingual"></div>
     <div class="pair" data-set="night"></div>
     <div class="pair" data-set="pin"></div>
     <div class="pair" data-set="gold"></div>
@@ -242,12 +297,12 @@
       wrap.firstElementChild.classList.add(theme);
       return wrap;
     };
-    for (const theme of ["pin", "gold", "night", "day"]) {
+    for (const theme of ["bilingual", "pin", "gold", "night", "day"]) {
       const pair = document.querySelector(`.pair[data-set="${theme}"]`);
       for (const side of ["front", "back"]) {
         const fig = document.createElement("figure");
-        const tplId = side === "back" ? "back" : theme === "gold" ? "front-gold" : theme === "pin" ? "front-pin" : "front";
-        fig.append(make(tplId, theme === "pin" ? "gold" : theme));
+        const tplId = theme === "bilingual" ? (side === "front" ? "side-en" : "side-pa") : side === "back" ? "back" : theme === "gold" ? "front-gold" : theme === "pin" ? "front-pin" : "front";
+        fig.append(make(tplId, theme === "pin" || theme === "bilingual" ? "gold" : theme));
         const cap = document.createElement("figcaption");
         cap.textContent = `${theme} · ${side}`;
         fig.append(cap);

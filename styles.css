@@ -348,12 +348,13 @@ em { font-style: italic; color: var(--gold); }
 .modal-art svg, .modal-art img { width: 86%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
 /* real product photos: fill the niche / modal instead of floating like a drawing */
 .card-art.photo { padding-top: 0; }
-.card-art.photo > img { width: 100%; height: 100%; object-fit: cover; filter: none; }
-.card:hover .card-art.photo > img { transform: scale(1.04); }
+.card-art.photo > img { width: 100%; height: 100%; object-fit: contain; transform: scale(.92); transform-origin: 50% 60%; filter: none; }
+.card:hover .card-art.photo > img { transform: scale(.96); }
 .modal-art.photo { display: flex; flex-direction: column; gap: 10px; padding: 14px; place-items: stretch; background: var(--bg); }
 .modal-art.photo img { width: 100%; filter: none; }
 .gallery-main { position: relative; margin: 0; }
-.gallery-main img { display: block; aspect-ratio: 4 / 5; object-fit: cover; background: var(--bg-2); }
+.gallery-main { background: var(--bg-2); }
+.gallery-main img { display: block; aspect-ratio: 4 / 5; object-fit: contain; padding: 4%; }
 .gallery-main figcaption {
   position: absolute; left: 10px; bottom: 10px; padding: 4px 10px;
   font: 500 10px var(--inscription); letter-spacing: .16em; text-transform: uppercase;
@@ -362,7 +363,7 @@ em { font-style: italic; color: var(--gold); }
 .gallery-thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .gallery-thumbs button { padding: 0; border: 1px solid var(--line); background: none; cursor: pointer; opacity: .6; transition: opacity .3s, border-color .3s; }
 .gallery-thumbs button:hover, .gallery-thumbs button.on { opacity: 1; border-color: var(--gold); }
-.gallery-thumbs img { display: block; aspect-ratio: 1; object-fit: cover; }
+.gallery-thumbs img { display: block; aspect-ratio: 1; object-fit: contain; }
 .modal-info { padding: clamp(28px, 4vw, 52px); }
 .modal-info .eyebrow { margin-bottom: 12px; }
 .modal-info h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; }
