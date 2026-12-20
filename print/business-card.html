@@ -113,6 +113,25 @@
     .bi.pa .rows dt { font-family: "Noto Serif Gurmukhi", serif; letter-spacing: 0; font-size: 1.85mm; font-weight: 600; }
     .bi.pa .rows dd { margin-top: .2mm; }
     .bi.pa .qr p { font-family: "Noto Serif Gurmukhi", serif; font-style: normal; font-size: 1.75mm; }
+    /* pin set: the pin photo front on both sides, English / Punjabi, contact bottom-left, QR bottom-right */
+    .pin2 { background: #0b0907 url("pin-velvet.jpg") 50% 59% / 100% auto no-repeat; }
+    .pin2::before { display: none; }
+    .pin2 .pw, .pin2 .pt, .pin2 .corner, .pin2 .contact, .pin2 .qr2 { position: absolute; z-index: 2; }
+    .pin2 .pw { left: 0; right: 0; top: 41.4mm; text-align: center; font-family: "Cinzel", serif; font-weight: 700; font-size: 3.6mm; letter-spacing: .44em; padding-left: .44em; color: #e8cc85; }
+    .pin2 .pt { left: 0; right: 0; top: 46mm; text-align: center; font-family: "Cinzel", serif; font-weight: 500; font-size: 1.5mm; letter-spacing: .36em; padding-left: .36em; color: #c9a050; }
+    .pin2 .corner { right: 7.5mm; top: 7mm; font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 2.4mm; color: #c9a050; }
+    .pin2 .contact { left: 7.5mm; bottom: 7mm; display: grid; gap: .9mm; }
+    .pin2 .contact div { display: grid; gap: .2mm; }
+    .pin2 .contact span { font: 500 1.25mm "Cinzel", serif; letter-spacing: .2em; color: #c9a050; }
+    .pin2 .contact strong { font: 500 1.75mm "Inter", sans-serif; color: #ecd394; white-space: nowrap; }
+    .pin2 .qr2 { right: 7.5mm; bottom: 7mm; width: 11.5mm; text-align: center; }
+    .pin2 .qr2 .t { padding: 1mm; background: linear-gradient(135deg, #b8893a, #ecd08a 45%, #c79a48 70%, #e8cc85); box-shadow: 0 0 0 .5mm #0b0907, 0 0 0 .75mm rgba(212,175,106,.6); }
+    .pin2 .qr2 img { display: block; width: 100%; }
+    .pin2 .qr2 p { margin-top: 1.4mm; font: 500 1.2mm "Cinzel", serif; letter-spacing: .18em; color: #c9a050; white-space: nowrap; }
+    .pin2.pa .pw { font-family: "Noto Serif Gurmukhi", serif; font-weight: 800; font-size: 4.6mm; letter-spacing: 0; padding-left: 0; top: 40.2mm; }
+    .pin2.pa .pt { font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 1.95mm; letter-spacing: 0; padding-left: 0; top: 46.2mm; }
+    .pin2.pa .corner { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.9mm; letter-spacing: .3em; top: 7.4mm; }
+    .pin2.pa .contact span, .pin2.pa .qr2 p { font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; letter-spacing: 0; font-size: 1.6mm; }
     /* ---------- preview page ---------- */
     .sheet { padding: 40px; display: grid; gap: 44px; justify-content: center; }
     .sheet h1 { font: 500 14px "Cinzel", serif; letter-spacing: .3em; color: #c99a45; text-align: center; }
@@ -172,6 +191,28 @@
         </div>
         <p class="wordmark">VIRASAT</p>
         <p class="tagline">Wear your heritage</p>
+        <div class="safe"></div>
+      </div>
+    </template>
+
+    <template id="pin-en">
+      <div class="card pin2 en">
+        <p class="corner">ਵਿਰਾਸਤ</p>
+        <p class="pw">VIRASAT</p>
+        <p class="pt">WEAR YOUR HERITAGE</p>
+        <div class="contact"><div><span>WHATSAPP</span><strong>+91 00000 00000</strong></div><div><span>INSTAGRAM</span><strong>@virasat</strong></div><div><span>WEB</span><strong>virasatpanjab.com</strong></div></div>
+        <div class="qr2"><div class="t"><img src="qr-site.svg" alt="QR code: virasatpanjab.com"></div><p>SCAN</p></div>
+        <div class="safe"></div>
+      </div>
+    </template>
+
+    <template id="pin-pa">
+      <div class="card pin2 pa">
+        <p class="corner">VIRASAT</p>
+        <p class="pw">ਵਿਰਾਸਤ</p>
+        <p class="pt">ਆਪਣੀ ਵਿਰਾਸਤ ਪਹਿਨੋ</p>
+        <div class="contact"><div><span>ਵਟਸਐਪ</span><strong>+91 00000 00000</strong></div><div><span>ਇੰਸਟਾਗ੍ਰਾਮ</span><strong>@virasat</strong></div><div><span>ਵੈੱਬਸਾਈਟ</span><strong>virasatpanjab.com</strong></div></div>
+        <div class="qr2"><div class="t"><img src="qr-site.svg" alt="QR code: virasatpanjab.com"></div><p>ਸਕੈਨ ਕਰੋ</p></div>
         <div class="safe"></div>
       </div>
     </template>
@@ -310,6 +351,7 @@
       </div>
     </template>
 
+    <div class="pair" data-set="pin2"></div>
     <div class="pair" data-set="bilingual"></div>
     <div class="pair" data-set="night"></div>
     <div class="pair" data-set="pin"></div>
@@ -330,12 +372,12 @@
       wrap.firstElementChild.classList.add(theme);
       return wrap;
     };
-    for (const theme of ["bilingual", "pin", "gold", "night", "day"]) {
+    for (const theme of ["pin2", "bilingual", "pin", "gold", "night", "day"]) {
       const pair = document.querySelector(`.pair[data-set="${theme}"]`);
       for (const side of ["front", "back"]) {
         const fig = document.createElement("figure");
-        const tplId = theme === "bilingual" ? (side === "front" ? "side-en" : "side-pa") : side === "back" ? "back" : theme === "gold" ? "front-gold" : theme === "pin" ? "front-pin" : "front";
-        fig.append(make(tplId, theme === "pin" || theme === "bilingual" ? "gold" : theme));
+        const tplId = theme === "pin2" ? (side === "front" ? "pin-en" : "pin-pa") : theme === "bilingual" ? (side === "front" ? "side-en" : "side-pa") : side === "back" ? "back" : theme === "gold" ? "front-gold" : theme === "pin" ? "front-pin" : "front";
+        fig.append(make(tplId, theme === "pin" || theme === "bilingual" || theme === "pin2" ? "gold" : theme));
         const cap = document.createElement("figcaption");
         cap.textContent = `${theme} · ${side}`;
         fig.append(cap);
