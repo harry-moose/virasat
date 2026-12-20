@@ -16,7 +16,7 @@ const PRODUCTS = [
     story: "A navy piqué polo with yellow tipping on the collar and sleeves. On the chest, the pennant of the Sarkar-e-Khalsa with the years ੧੭੯੯–੧੮੪੯. On the back, a map of the Kingdom of Lahore in the last years of Sikh rule.",
     details: [["Colour", "Navy · yellow tipping"], ["Style", "Piqué polo, short sleeve"], ["Print", "Chest emblem · back map"], ["Sizes", "26 – 44"]],
     images: [
-      { src: "images/products/polo-7-emblem.jpg", bg: "#f3f6eb", alt: "Close-up of the chest emblem and collar tipping" },
+      { src: "images/products/polo-7-emblem.jpg", bg: "#f3f5ea", full: true, alt: "Close-up of the chest emblem and collar tipping" },
       { src: "images/products/polo-1-front.jpg", bg: "#f9fcf1", alt: "Sarkar-e-Khalsa polo, front, worn by our model" },
       { src: "images/products/polo-2-back.jpg", bg: "#e6eee1", alt: "Back of the polo with the Sarkar-e-Khalsa map" },
       { src: "images/products/polo-3-arms.jpg", bg: "#f4f8eb", alt: "The polo worn with arms crossed" },
@@ -112,7 +112,7 @@ function teeSVG(p) {
 const firstPhoto = p => (p.images && p.images[0]) || (p.image && { src: p.image, alt: p.name });
 function productVisual(p) {
   const ph = firstPhoto(p);
-  return ph ? `<img src="${ph.src}" alt="${ph.alt}" loading="lazy">` : teeSVG(p);
+  return ph ? `<img src="${ph.src}" alt="${ph.alt}" loading="lazy"${ph.full ? ` class="full"` : ""}>` : teeSVG(p);
 }
 function photoBg(p) {
   const ph = firstPhoto(p);
@@ -171,6 +171,7 @@ function openProduct(i) {
       const ph = photos[k], img = art.querySelector(".gallery-main img");
       img.src = ph.src; img.alt = ph.alt;
       art.querySelector(".gallery-main").style.background = ph.bg || "";
+      img.classList.toggle("full", !!ph.full);
       art.querySelector("figcaption").textContent = ph.ai ? "AI-styled photo" : "Real photo";
       art.querySelectorAll(".gallery-thumbs button").forEach((b, j) => b.classList.toggle("on", j === k));
     };

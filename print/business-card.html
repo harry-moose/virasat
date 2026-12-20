@@ -94,24 +94,25 @@
     .front-pin .pt { position: absolute; left: 0; right: 0; top: 47mm; z-index: 2; text-align: center;
       font-family: "Cinzel", serif; font-weight: 500; font-size: 1.55mm; letter-spacing: .36em; padding-left: .36em; color: #c9a050; }
     .front-pin .pa-mark { position: absolute; right: 7.5mm; top: 7mm; z-index: 2; font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 2.4mm; color: #c9a050; }
-    /* bilingual set: same layout both sides, English and Punjabi */
-    .bi .pinbg { position: absolute; top: 0; bottom: 0; left: 13mm; right: -13mm; z-index: 0;
-      background: #0b0907 url("pin-velvet.jpg") 50% 56% / 100% auto no-repeat; }
-    .bi .shade { position: absolute; inset: 0; z-index: 0;
-      background: linear-gradient(90deg, rgba(8,6,4,.94) 0%, rgba(8,6,4,.88) 38%, rgba(8,6,4,.5) 58%, rgba(8,6,4,.35) 72%, rgba(8,6,4,.6) 100%); }
-    .bi.card::before { display: none; }
-    .bi .info, .bi .qr, .bi .wall { z-index: 1; }
-    .bi .info { top: 11mm; }
-    .bi .orn { margin: 4mm 0 3mm; }
-    .bi .brand-big { font-family: "Cinzel", serif; font-weight: 700; font-size: 4.6mm; letter-spacing: .36em; color: #ecd394; line-height: 1; }
-    .bi .tagline-s { margin-top: 1.4mm; font-family: "Cinzel", serif; font-weight: 500; font-size: 1.55mm; letter-spacing: .3em; color: var(--gold); }
-    .bi .name { margin-top: 4.2mm; font-size: 3.6mm; }
-    .bi.pa .brand-big { font-family: "Noto Serif Gurmukhi", serif; font-weight: 800; font-size: 5.6mm; letter-spacing: 0; }
-    .bi.pa .tagline-s, .bi.pa .role { font-family: "Noto Serif Gurmukhi", serif; letter-spacing: 0; font-size: 2mm; font-weight: 600; }
-    .bi.pa .name { font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 3.4mm; }
-    .bi.pa .rows dt { font-family: "Noto Serif Gurmukhi", serif; letter-spacing: 0; font-size: 1.9mm; font-weight: 600; padding-top: .15mm; line-height: 1.35; }
-    .bi.pa .qr p { font-family: "Noto Serif Gurmukhi", serif; font-style: normal; font-size: 1.85mm; }
-    .bi .qr p b { display: block; margin-top: .6mm; font: 500 1.75mm "Inter", sans-serif; font-style: normal; color: var(--ink); letter-spacing: .02em; }
+    /* bilingual set: fort gateway in the centre framing the pin; text left, QR right */
+    .bi .info { position: absolute; left: 8mm; top: 9mm; width: 27mm; right: auto; }
+    .bi .brand-big { font-family: "Cinzel", serif; font-weight: 700; font-size: 3.3mm; letter-spacing: .3em; color: #ecd394; line-height: 1; white-space: nowrap; }
+    .bi .tagline-s { margin-top: 1.5mm; font-family: "Cinzel", serif; font-weight: 500; font-size: 1.35mm; letter-spacing: .22em; color: var(--gold); white-space: nowrap; }
+    .bi .orn { margin: 3mm 0 3mm; width: 18mm; }
+    .bi .rows { display: grid; grid-template-columns: 1fr; row-gap: 0; }
+    .bi .rows dt { font-size: 1.35mm; letter-spacing: .22em; padding-top: 0; }
+    .bi .rows dd { font-size: 2mm; margin: .5mm 0 2.1mm; white-space: nowrap; }
+    .bi .gate { position: absolute; left: 50%; transform: translateX(-50%); top: 6.2mm; width: 22.4mm; height: 45.6mm; z-index: 1; }
+    .bi .gate svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .bi .qr { position: absolute; left: auto; right: 8mm; top: 9mm; width: 20mm; text-align: center; }
+    .bi .qr-tile { width: 15.5mm; margin: 0 auto; padding: 1.5mm; box-shadow: 0 0 0 .6mm var(--bg), 0 0 0 .85mm var(--line); }
+    .bi .qr p { margin-top: 2.6mm; font-size: 1.6mm; }
+    .bi .qr p b { display: block; margin-top: .7mm; font: 500 1.6mm "Inter", sans-serif; font-style: normal; color: var(--ink); letter-spacing: .02em; }
+    .bi.pa .brand-big { font-family: "Noto Serif Gurmukhi", serif; font-weight: 800; font-size: 4.6mm; letter-spacing: 0; }
+    .bi.pa .tagline-s { font-family: "Noto Serif Gurmukhi", serif; letter-spacing: 0; font-size: 1.9mm; font-weight: 600; margin-top: 1mm; }
+    .bi.pa .rows dt { font-family: "Noto Serif Gurmukhi", serif; letter-spacing: 0; font-size: 1.85mm; font-weight: 600; }
+    .bi.pa .rows dd { margin-top: .2mm; }
+    .bi.pa .qr p { font-family: "Noto Serif Gurmukhi", serif; font-style: normal; font-size: 1.75mm; }
     /* ---------- preview page ---------- */
     .sheet { padding: 40px; display: grid; gap: 44px; justify-content: center; }
     .sheet h1 { font: 500 14px "Cinzel", serif; letter-spacing: .3em; color: #c99a45; text-align: center; }
@@ -177,19 +178,32 @@
 
     <template id="side-en">
       <div class="card back bi en">
-        <div class="pinbg" aria-hidden="true"></div>
-        <div class="shade" aria-hidden="true"></div>
         <div class="info">
           <p class="brand-big">VIRASAT</p>
           <p class="tagline-s">WEAR YOUR HERITAGE</p>
           <svg class="orn" viewBox="0 0 132 14" aria-hidden="true"><g fill="var(--gold)"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="var(--gold)" stroke-opacity=".6"/></svg>
           <dl class="rows"><dt>WHATSAPP</dt><dd>+91 00000 00000</dd><dt>INSTAGRAM</dt><dd>@virasat</dd><dt>WEB</dt><dd>virasatpanjab.com</dd></dl>
         </div>
+        <div class="gate" aria-hidden="true">
+          <svg viewBox="0 0 100 204">
+            <defs>
+              <clipPath id="arch-e-ID"><path d="M8 204V64C8 34 38 20 50 8C62 20 92 34 92 64V204Z"/></clipPath>
+              <linearGradient id="foilg-e-ID" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6424"/><stop offset=".35" stop-color="#ecd08a"/><stop offset=".6" stop-color="#b8893a"/><stop offset=".8" stop-color="#f5df9e"/><stop offset="1" stop-color="#94692a"/></linearGradient>
+            </defs>
+            <g clip-path="url(#arch-e-ID)">
+              <rect width="100" height="204" fill="#0b0907"/>
+              <image href="pin-velvet.jpg" x="-29" y="4" width="156" height="195" preserveAspectRatio="xMidYMid slice"/>
+            </g>
+            <path d="M8 204V64C8 34 38 20 50 8C62 20 92 34 92 64V204" fill="none" stroke="url(#foilg-e-ID)" stroke-width="1.6"/>
+            <path d="M1 204V61C1 28 34 13 50 -1C66 13 99 28 99 61V204" fill="none" stroke="url(#foilg-e-ID)" stroke-width=".7"/>
+            <path d="M50 -9l3.5 5-3.5 5-3.5-5Z" fill="url(#foilg-e-ID)"/>
+          </svg>
+        </div>
         <div class="qr">
           <div class="qr-tile"><img src="qr-site.svg" alt="QR code: virasatpanjab.com"></div>
           <p>Scan to visit<br>our website<b>virasatpanjab.com</b></p>
         </div>
-        <div class="wall" style="height:3.2mm">
+        <div class="wall" style="height:5.8mm">
           <svg viewBox="0 0 950 32" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="wallpath" data-h="32" fill="var(--wall)"/></svg>
         </div>
         <div class="safe"></div>
@@ -198,19 +212,32 @@
 
     <template id="side-pa">
       <div class="card back bi pa">
-        <div class="pinbg" aria-hidden="true"></div>
-        <div class="shade" aria-hidden="true"></div>
         <div class="info">
           <p class="brand-big">ਵਿਰਾਸਤ</p>
           <p class="tagline-s">ਆਪਣੀ ਵਿਰਾਸਤ ਪਹਿਨੋ</p>
           <svg class="orn" viewBox="0 0 132 14" aria-hidden="true"><g fill="var(--gold)"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="var(--gold)" stroke-opacity=".6"/></svg>
           <dl class="rows"><dt>ਵਟਸਐਪ</dt><dd>+91 00000 00000</dd><dt>ਇੰਸਟਾਗ੍ਰਾਮ</dt><dd>@virasat</dd><dt>ਵੈੱਬਸਾਈਟ</dt><dd>virasatpanjab.com</dd></dl>
         </div>
+        <div class="gate" aria-hidden="true">
+          <svg viewBox="0 0 100 204">
+            <defs>
+              <clipPath id="arch-p-ID"><path d="M8 204V64C8 34 38 20 50 8C62 20 92 34 92 64V204Z"/></clipPath>
+              <linearGradient id="foilg-p-ID" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6424"/><stop offset=".35" stop-color="#ecd08a"/><stop offset=".6" stop-color="#b8893a"/><stop offset=".8" stop-color="#f5df9e"/><stop offset="1" stop-color="#94692a"/></linearGradient>
+            </defs>
+            <g clip-path="url(#arch-p-ID)">
+              <rect width="100" height="204" fill="#0b0907"/>
+              <image href="pin-velvet.jpg" x="-29" y="4" width="156" height="195" preserveAspectRatio="xMidYMid slice"/>
+            </g>
+            <path d="M8 204V64C8 34 38 20 50 8C62 20 92 34 92 64V204" fill="none" stroke="url(#foilg-p-ID)" stroke-width="1.6"/>
+            <path d="M1 204V61C1 28 34 13 50 -1C66 13 99 28 99 61V204" fill="none" stroke="url(#foilg-p-ID)" stroke-width=".7"/>
+            <path d="M50 -9l3.5 5-3.5 5-3.5-5Z" fill="url(#foilg-p-ID)"/>
+          </svg>
+        </div>
         <div class="qr">
           <div class="qr-tile"><img src="qr-site.svg" alt="QR code: virasatpanjab.com"></div>
           <p>ਸਾਡੀ ਵੈੱਬਸਾਈਟ ਦੇਖਣ ਲਈ<br>ਸਕੈਨ ਕਰੋ<b>virasatpanjab.com</b></p>
         </div>
-        <div class="wall" style="height:3.2mm">
+        <div class="wall" style="height:5.8mm">
           <svg viewBox="0 0 950 32" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="wallpath" data-h="32" fill="var(--wall)"/></svg>
         </div>
         <div class="safe"></div>
