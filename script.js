@@ -9,10 +9,12 @@ const WHATSAPP_NUMBER = "910000000000";
 // When you have real photos, add  image: "images/your-photo.jpg"  and it will be used instead of the drawing.
 const PRODUCTS = [
   {
-    name: "Sarkar-e-Khalsa Polo", pa: "ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ", category: "history", price: null, isNew: true,
+    name: "Sarkar-e-Khalsa Polo", pa: "ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ", category: "history", isNew: true,
+    // price by size (₹)
+    sizes: [["26", 600], ["28", 600], ["30", 600], ["32", 700], ["34", 700], ["36", 700], ["38", 700], ["40", 800], ["42", 800], ["44", 800]],
     colour: "Navy with yellow tipping",
     story: "A navy piqué polo with yellow tipping on the collar and sleeves. On the chest, the pennant of the Sarkar-e-Khalsa with the years ੧੭੯੯–੧੮੪੯. On the back, a map of the Kingdom of Lahore in the last years of Sikh rule.",
-    details: [["Colour", "Navy · yellow tipping"], ["Style", "Piqué polo, short sleeve"], ["Print", "Chest emblem · back map"]],
+    details: [["Colour", "Navy · yellow tipping"], ["Style", "Piqué polo, short sleeve"], ["Print", "Chest emblem · back map"], ["Sizes", "26 – 44"]],
     images: [
       { src: "images/products/polo-model-back.jpg", alt: "Sarkar-e-Khalsa polo, back with the map, worn at a fort gateway", ai: true },
       { src: "images/products/polo-model-front.jpg", alt: "Sarkar-e-Khalsa polo worn in a sandstone fort courtyard", ai: true },
@@ -23,10 +25,10 @@ const PRODUCTS = [
     ],
   },
   {
-    name: "Nishan Pin", pa: "ਨਿਸ਼ਾਨ", category: "accessories", price: null, isNew: true,
-    colour: "Gold finish",
-    story: "A gold-finish enamel lapel pin in the shape of the pennant flown by Maharaja Ranjit Singh's Sarkar-e-Khalsa, with its inscription and emblem in black. Wear it on a collar, a jacket or a bag.",
-    details: [["Finish", "Gold, black enamel"], ["Type", "Lapel pin"], ["Pairs with", "The Sarkar-e-Khalsa Polo"]],
+    name: "Nishan Pin", pa: "ਨਿਸ਼ਾਨ", category: "accessories", price: 200, isNew: true,
+    colour: "Pure brass",
+    story: "A lapel pin in pure brass, engraved with the flag of the Sarkar-e-Khalsa: the pennant flown by Maharaja Ranjit Singh, with its inscription and emblem. Wear it on a collar, a jacket or a bag.",
+    details: [["Material", "Pure brass"], ["Design", "Engraved Sarkar-e-Khalsa flag"], ["Type", "Lapel pin"], ["Pairs with", "The Sarkar-e-Khalsa Polo"]],
     images: [
       { src: "images/products/pin-velvet.jpg", alt: "Gold Nishan pin on black velvet", ai: true },
       { src: "images/products/pin-on-polo.jpg", alt: "Nishan pin on the navy polo", ai: true },
@@ -113,6 +115,11 @@ function productVisual(p) {
    Page behaviour
    ============================================================ */
 const rupee = n => (n == null ? "Price on request" : "₹" + n.toLocaleString("en-IN"));
+const priceRange = p => {
+  if (!p.sizes) return { card: rupee(p.price), full: rupee(p.price) };
+  const ps = p.sizes.map(s => s[1]), lo = Math.min(...ps), hi = Math.max(...ps);
+  return { card: "From " + rupee(lo), full: lo === hi ? rupee(lo) : `${rupee(lo)} – ${rupee(hi)}` };
+};
 const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 // Grid
@@ -126,7 +133,7 @@ grid.innerHTML = PRODUCTS.map((p, i) => `
     </div>
     <div class="card-info">
       <div><div class="card-name">${p.name}</div><div class="card-pa">${p.pa}</div></div>
-      <div class="card-price">${rupee(p.price)}</div>
+      <div class="card-price">${priceRange(p).card}</div>
     </div>
   </button>`).join("");
 
@@ -168,7 +175,11 @@ function openProduct(i) {
   $("modal-cat").textContent = CATEGORY_LABEL[p.category];
   $("modal-title").textContent = p.name;
   $("modal-pa").textContent = p.pa;
-  $("modal-price").textContent = rupee(p.price);
+  $("modal-price").textContent = priceRange(p).full;
+  const sz = $("modal-sizes");
+  sz.hidden = !p.sizes;
+  sz.innerHTML = p.sizes ? `<p class="eyebrow">Price by size</p><div class="size-grid">${p.sizes.map(([k, v]) =>
+    `<div><span>${k}</span><strong>${rupee(v)}</strong></div>`).join("")}</div>` : "";
   $("modal-story").textContent = p.story;
   $("modal-ask").href = waLink(`Hi Virasat! I'd like to know more about the "${p.name}" (${p.colour}).`);
   modal.showModal();

@@ -373,6 +373,12 @@ em { font-style: italic; color: var(--gold); }
 .modal-meta div { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
 .modal-meta span { color: var(--ink-dim); }
 .modal-meta strong { font-weight: 500; text-align: right; }
+.modal-sizes { margin-bottom: 24px; }
+.modal-sizes .eyebrow { margin-bottom: 12px; }
+.size-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.size-grid div { display: grid; gap: 2px; padding: 9px 4px; text-align: center; border: 1px solid var(--line); }
+.size-grid span { font: 700 15px var(--inscription); color: var(--ink); }
+.size-grid strong { font-weight: 500; font-size: 12.5px; color: var(--gold); }
 .modal-info .btn { width: 100%; }
 .modal-note { font-size: 13px; color: var(--ink-dim); text-align: center; margin-top: 14px; }
 
