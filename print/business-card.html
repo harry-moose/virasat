@@ -132,6 +132,17 @@
     .pin2.pa .pt { font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 1.95mm; letter-spacing: 0; padding-left: 0; top: 46.2mm; }
     .pin2.pa .corner { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.7mm; letter-spacing: .26em; top: 7.4mm; }
     .pin2.pa .contact span, .pin2.pa .qr2 p { font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; letter-spacing: 0; font-size: 1.6mm; }
+    /* leaf-shaped cards (Vistaprint "Leaf"): top-left and bottom-right corners are cut round,
+       so the QR moves to the square top-right corner */
+    .pin2.leaf .qr2 { top: 7mm; bottom: auto; }
+    /* image export: one face, no guides, no scaling */
+    body.png { background: #000; }
+    body.png .sheet { padding: 0; display: block; }
+    body.png .sheet > h1, body.png .note, body.png figcaption { display: none; }
+    body.png .pair, body.png .pair figure { display: block; margin: 0; padding: 0; }
+    body.png, body.png .sheet, body.png .pair { margin: 0; gap: 0; }
+    body.png .scale { transform: none; width: auto; height: auto; }
+    body.png .card .safe, body.png .card::after { display: none !important; }
     /* ---------- preview page ---------- */
     .sheet { padding: 40px; display: grid; gap: 44px; justify-content: center; }
     .sheet h1 { font: 500 14px "Cinzel", serif; letter-spacing: .3em; color: #c99a45; text-align: center; }
@@ -395,6 +406,14 @@
     // ?print=night or ?print=day → only that set, ready for PDF
     const p = new URLSearchParams(location.search).get("print");
     if (p) document.querySelectorAll(".pair").forEach(el => { if (el.dataset.set !== p) el.remove(); });
+    // ?print=pin2&png=front|back[&leaf=1] → a single face for exporting as an image
+    const q2 = new URLSearchParams(location.search), face = q2.get("png");
+    if (q2.get("leaf")) document.querySelectorAll(".pin2").forEach(c => c.classList.add("leaf"));
+    if (face) {
+      document.body.classList.add("png");
+      document.querySelector(".sheet").classList.remove("guides");
+      document.querySelectorAll(".pair figure").forEach((f, i) => { if (i !== (face === "front" ? 0 : 1)) f.remove(); });
+    }
   </script>
 </body>
 </html>
