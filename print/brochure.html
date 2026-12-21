@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Virasat Panjab — tri-fold brochure</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&family=Noto+Serif+Gurmukhi:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     VIRASAT PANJAB — A4 tri-fold brochure (letter fold)
+     Sheet 297 × 210 mm + 3 mm bleed = 303 × 216 mm.
+     OUTSIDE, left → right: fold-in flap (97) | back cover (100) | front cover (100)
+     INSIDE,  left → right: history (100) | polo (100) | pin (97)
+     Keep text 6 mm from the trim and from every fold.
+     ============================================================ */
+  :root { --bg: #0b0907; --bg2: #120e0a; --gold: #c9a050; --hi: #ecd394; --ink: #f0e4cc; --dim: rgba(240,228,204,.72); --line: rgba(201,160,80,.35);
+    --foil: linear-gradient(135deg, #8a6424, #ecd08a 35%, #b8893a 55%, #f5df9e 75%, #94692a);
+    --jali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23c99a45' stroke-opacity='.14' stroke-width='1'%3E%3Cpath d='M22 4L27 17L40 22L27 27L22 40L17 27L4 22L17 17Z'/%3E%3Ccircle cx='22' cy='22' r='4'/%3E%3Cpath d='M0 0L8 8M44 0L36 8M0 44L8 36M44 44L36 36'/%3E%3C/g%3E%3C/svg%3E");
+    --merlon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 22'%3E%3Cpath d='M5 22V10Q19-3 33 10V22Z' fill='%23b8893a'/%3E%3C/svg%3E");
+    --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 125V48C0 22 32 10 50 0C68 10 100 22 100 48V125Z'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #2a2622; font-family: "Inter", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { display: grid; gap: 36px; padding: 36px; justify-content: center; }
+  .wrap > h1 { font: 500 14px "Cinzel", serif; letter-spacing: .3em; color: var(--gold); text-align: center; }
+  .label { font: 500 12px "Inter", sans-serif; color: #9b9184; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+
+  .sheet { position: relative; width: 303mm; height: 216mm; overflow: hidden; background: var(--bg); box-shadow: 0 20px 50px -20px #000; }
+  .sheet::before { content: ""; position: absolute; inset: 0; background: var(--jali); background-size: 11mm; }
+  .panel { position: absolute; top: 0; bottom: 0; }
+  .in { position: absolute; top: 13mm; bottom: 17mm; left: 9mm; right: 9mm; display: flex; flex-direction: column; }
+  .push { margin-top: auto !important; }
+  /* guides (preview only) */
+  .guides .sheet::after { content: ""; position: absolute; inset: 3mm; outline: .25mm solid rgba(255,0,90,.7); pointer-events: none; z-index: 20; }
+  .guides .fold { position: absolute; top: 0; bottom: 0; border-left: .25mm dashed rgba(0,170,255,.8); z-index: 20; }
+
+  .wall { position: absolute; left: 0; right: 0; bottom: 0; height: 9mm; z-index: 3;
+    background: linear-gradient(#b8893a, #b8893a) 0 3.2mm / 100% 6mm no-repeat, var(--merlon) repeat-x 0 0 / 5.6mm 3.3mm; }
+  .eyebrow { font: 500 3mm "Cinzel", serif; letter-spacing: .3em; color: var(--gold); text-transform: uppercase; }
+  .h { font-family: "Fraunces", serif; font-weight: 300; color: var(--ink); line-height: 1.05; letter-spacing: -.01em; }
+  .pa { font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; color: var(--gold); }
+  .p { font-size: 3.7mm; line-height: 1.55; color: var(--dim); }
+  .p + .p { margin-top: 3mm; }
+  .orn { display: block; width: 30mm; height: 3mm; margin: 6mm 0; }
+  .price { display: inline-block; padding: 2.2mm 6mm; font: 700 4.6mm "Cinzel", serif; letter-spacing: .14em; color: #1d1208; background: var(--foil); }
+  .arch { position: relative; -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; background-size: cover; background-position: center; }
+  .archline { position: absolute; inset: -1.6mm -1.6mm 0; }
+  .archline svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .photo { background-size: cover; background-position: center; box-shadow: 0 0 0 .3mm var(--line); }
+
+  /* front cover */
+  .cover { background: #0b0907 url("../images/products/pin-velvet.jpg") 50% 40% / cover no-repeat; }
+  .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,6,4,.96) 0%, rgba(8,6,4,.7) 30%, rgba(8,6,4,0) 52%), linear-gradient(to bottom, rgba(8,6,4,.55), rgba(8,6,4,0) 18%); }
+
+  .sizes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4mm; margin-top: 3.5mm; }
+  .sizes div { border: .25mm solid var(--line); text-align: center; padding: 2mm 0 1.6mm; }
+  .sizes b { display: block; font: 700 4mm "Cinzel", serif; color: var(--ink); }
+  .sizes span { font-size: 3mm; color: var(--gold); }
+  .steps { display: grid; gap: 6mm; margin-top: 8mm; }
+  .step { display: grid; grid-template-columns: 9mm 1fr; gap: 4mm; align-items: center; }
+  .step b { width: 9mm; height: 9mm; display: grid; place-items: center; font: 700 4mm "Cinzel", serif; color: #1d1208; background: var(--foil); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .step p { font-size: 3.7mm; line-height: 1.35; color: var(--ink); }
+  .step p small { display: block; margin-top: .6mm; font: 600 3mm "Noto Serif Gurmukhi", serif; color: var(--gold); }
+  .rows { display: grid; gap: 3.6mm; }
+  .rows span { display: block; font: 500 2.5mm "Cinzel", serif; letter-spacing: .22em; color: var(--gold); }
+  .rows strong { font: 500 4.2mm "Inter", sans-serif; color: var(--hi); }
+  .qr { width: 28mm; padding: 1.6mm; background: var(--foil); box-shadow: 0 0 0 .9mm var(--bg), 0 0 0 1.15mm var(--line); }
+  .qr img { display: block; width: 100%; }
+
+  @page { size: 303mm 216mm; margin: 0; }
+  @media print {
+    body { background: none; }
+    .wrap { padding: 0; gap: 0; display: block; }
+    .wrap > h1, .label, .note { display: none; }
+    .sheet { box-shadow: none; break-after: page; }
+    .fold, .sheet::after { display: none !important; }
+  }
+  body.png { background: #000; }
+  body.png .wrap { padding: 0; display: block; }
+  body.png .wrap > h1, body.png .label, body.png .note { display: none; }
+  body.png .sheet { box-shadow: none; }
+  body.png .fold, body.png .sheet::after { display: none !important; }
+  .note { max-width: 900px; margin: 0 auto; text-align: center; font-size: 13px; line-height: 1.6; color: #b9afa2; }
+</style>
+</head>
+<body>
+<div class="wrap guides">
+  <h1>VIRASAT PANJAB · TRI-FOLD BROCHURE</h1>
+
+  <!-- ===================== OUTSIDE ===================== -->
+  <div data-side="outside">
+  <p class="label">Outside — flap · back cover · front cover</p>
+  <div class="sheet">
+    <!-- fold-in flap: our story -->
+    <section class="panel" style="left:0;width:100mm">
+      <div class="in" style="left:12mm;right:8mm">
+        <p class="eyebrow">Our story · ਸਾਡੀ ਕਹਾਣੀ</p>
+        <p class="h" style="font-size:10.5mm;margin-top:6mm">Made for those who carry Panjab with them.</p>
+        <svg class="orn" viewBox="0 0 132 14"><g fill="#c9a050"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="#c9a050" stroke-opacity=".6"/></svg>
+        <p class="p"><em style="color:var(--hi);font-style:italic">Virasat</em> means heritage. The stories our grandparents told deserve to be worn with pride, not kept in a drawer.</p>
+        <p class="p">Every design is researched and drawn with care, then made in small batches, with honest prices and a lot of love for where we come from.</p>
+        <div class="push" style="padding:7mm 0 0;border-top:.25mm solid var(--line);text-align:center">
+          <p class="pa" style="font-size:12mm;font-weight:800;line-height:1.3">ਚੜ੍ਹਦੀ ਕਲਾ</p>
+          <p style="font:italic 400 3.6mm 'Fraunces',serif;color:var(--dim);margin-top:1mm">Chardi Kala — eternal optimism, rising spirit.</p>
+        </div>
+      </div>
+      <div class="wall"></div>
+    </section>
+
+    <!-- back cover: order + contact -->
+    <section class="panel" style="left:100mm;width:100mm">
+      <div class="in">
+        <p class="eyebrow">How to order · ਆਰਡਰ ਕਿਵੇਂ ਕਰੀਏ</p>
+        <p class="h" style="font-size:10.5mm;margin-top:6mm">Order on WhatsApp</p>
+        <div class="steps">
+          <div class="step"><b>1</b><p>Pick your design on virasatpanjab.com<small>ਵੈੱਬਸਾਈਟ ਤੋਂ ਡਿਜ਼ਾਈਨ ਚੁਣੋ</small></p></div>
+          <div class="step"><b>2</b><p>Message us the design and your size<small>ਡਿਜ਼ਾਈਨ ਅਤੇ ਸਾਈਜ਼ ਸਾਨੂੰ ਭੇਜੋ</small></p></div>
+          <div class="step"><b>3</b><p>We confirm the price and delivery<small>ਅਸੀਂ ਕੀਮਤ ਅਤੇ ਡਿਲਿਵਰੀ ਦੱਸਾਂਗੇ</small></p></div>
+        </div>
+        <div class="push" style="display:grid;grid-template-columns:1fr 30mm;gap:5mm;align-items:end;padding-top:7mm;border-top:.25mm solid var(--line)">
+          <div class="rows">
+            <div><span>Phone · WhatsApp</span><strong>+91 94176 03222</strong></div>
+            <div><span>Instagram</span><strong>@virasat5aab</strong></div>
+            <div><span>Web</span><strong>virasatpanjab.com</strong></div>
+          </div>
+          <div style="text-align:center"><div class="qr"><img src="qr-site.svg" alt=""></div><p style="font:500 2.4mm 'Cinzel',serif;letter-spacing:.2em;color:var(--gold);margin-top:2.4mm">SCAN</p></div>
+        </div>
+        <p style="margin-top:6mm;font:italic 400 3.4mm 'Fraunces',serif;color:var(--dim)">Online only for now — we don't have a shop yet.</p>
+      </div>
+      <div class="wall"></div>
+    </section>
+
+    <!-- front cover -->
+    <section class="panel cover" style="left:200mm;width:103mm">
+      <div class="in" style="z-index:2;top:12mm;left:9mm;right:12mm;text-align:center">
+        <p class="pa" style="font-size:4.6mm">ਵਿਰਾਸਤ ਪੰਜਾਬ</p>
+      </div>
+      <div class="in" style="z-index:2;top:auto;bottom:18mm;left:9mm;right:12mm;text-align:center">
+        <p style="font:700 9.4mm 'Cinzel',serif;letter-spacing:.2em;padding-left:.2em;color:var(--hi)">VIRASAT</p>
+        <p style="font:700 4.6mm 'Cinzel',serif;letter-spacing:.6em;padding-left:.6em;color:var(--gold);margin-top:1mm">PANJAB</p>
+        <p style="font:500 2.3mm 'Cinzel',serif;letter-spacing:.3em;padding-left:.3em;color:var(--dim);margin-top:4mm">CONNECT WITH YOUR HERITAGE</p>
+        <p class="pa" style="font-size:3mm;margin-top:1.6mm">ਆਪਣੀ ਵਿਰਾਸਤ ਨਾਲ ਜੁੜੋ</p>
+      </div>
+      <div class="wall"></div>
+    </section>
+    <div class="fold" style="left:100mm"></div><div class="fold" style="left:200mm"></div>
+  </div>
+  </div>
+
+  <!-- ===================== INSIDE ===================== -->
+  <div data-side="inside">
+  <p class="label">Inside — history · polo · pin</p>
+  <div class="sheet">
+    <!-- history -->
+    <section class="panel" style="left:0;width:103mm">
+      <div class="in" style="left:12mm;right:9mm">
+        <p class="eyebrow">History · ਇਤਿਹਾਸ</p>
+        <p class="h" style="font-size:11mm;margin-top:6mm">Sarkar-e-Khalsa</p>
+        <p class="pa" style="font-size:4.4mm;margin-top:1.6mm">ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ · 1799 – 1849</p>
+        <div class="photo" style="height:78mm;margin-top:7mm;background-image:url('../social/instagram/assets/map.jpg');background-position:40% 50%"></div>
+        <p class="p push" style="margin-top:6mm">At the passing of Maharaja Ranjit Singh in 1839, the empire ran from the Khyber Pass to Ladakh, and from Kashmir to the meeting of the five rivers, with its court at Lahore.</p>
+        <p class="p">Explore the illustrated map at <b style="color:var(--hi);font-weight:500">virasatpanjab.com/map.html</b></p>
+        <p style="margin-top:3mm;font:italic 400 2.8mm 'Fraunces',serif;color:var(--dim)">Borders are approximate, drawn for illustration.</p>
+      </div>
+      <div class="wall"></div>
+    </section>
+
+    <!-- polo -->
+    <section class="panel" style="left:103mm;width:100mm">
+      <div class="in">
+        <p class="eyebrow">New · ਨਵਾਂ</p>
+        <p class="h" style="font-size:9.6mm;margin-top:6mm">Sarkar-e-Khalsa Polo</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:7mm">
+          <div class="photo" style="height:72mm;background-image:url('../images/products/polo-1-front.jpg');background-position:50% 20%"></div>
+          <div class="photo" style="height:72mm;background-image:url('../images/products/polo-2-back.jpg');background-position:50% 45%"></div>
+        </div>
+        <p class="p" style="margin-top:6mm">Navy piqué with yellow tipping. The pennant of the Sarkar-e-Khalsa on the chest; a map of the Kingdom of Lahore on the back.</p>
+        <p class="eyebrow push" style="font-size:2.8mm">Price by size · ਸਾਈਜ਼ ਅਨੁਸਾਰ ਕੀਮਤ</p>
+        <div class="sizes">
+          <div><b>26</b><span>₹600</span></div><div><b>28</b><span>₹600</span></div><div><b>30</b><span>₹600</span></div><div><b>32</b><span>₹700</span></div><div><b>34</b><span>₹700</span></div>
+          <div><b>36</b><span>₹700</span></div><div><b>38</b><span>₹700</span></div><div><b>40</b><span>₹800</span></div><div><b>42</b><span>₹800</span></div><div><b>44</b><span>₹800</span></div>
+        </div>
+      </div>
+      <div class="wall"></div>
+    </section>
+
+    <!-- pin -->
+    <section class="panel" style="left:203mm;width:100mm">
+      <div class="in" style="right:12mm">
+        <p class="eyebrow">New · ਨਵਾਂ</p>
+        <p class="h" style="font-size:9.6mm;margin-top:6mm">Nishan Pin</p>
+        <p class="pa" style="font-size:4.2mm;margin-top:1.4mm">ਨਿਸ਼ਾਨ</p>
+        <div style="position:relative;width:66mm;height:84mm;margin:8mm auto 0">
+          <div class="arch" style="position:absolute;inset:0;background-image:url('../images/products/pin-velvet.jpg');background-size:150% auto;background-position:50.5% 50%"></div>
+          <div class="archline"><svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 125V48C0 22 32 10 50 0C68 10 100 22 100 48V125" fill="none" stroke="#c9a050" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></div>
+        </div>
+        <p class="p push" style="text-align:center">Pure brass, engraved with the flag of the Sarkar-e-Khalsa. Wear it on a collar, a jacket or a bag.</p>
+        <p style="text-align:center;margin-top:6mm"><span class="price">₹200</span></p>
+      </div>
+      <div class="wall"></div>
+    </section>
+    <div class="fold" style="left:103mm"></div><div class="fold" style="left:203mm"></div>
+  </div>
+  </div>
+
+  <p class="note">Pink = trim line · blue dashed = folds. Print double-sided on A4, flip on the long edge. The fold-in flap (left of the outside) is 3 mm narrower so it tucks in cleanly. Guides are not printed.</p>
+</div>
+<script>
+  // ?png=outside|inside → one side alone, for exporting as an image
+  const side = new URLSearchParams(location.search).get("png");
+  if (side) {
+    document.body.classList.add("png");
+    document.querySelector(".wrap").classList.remove("guides");
+    document.querySelectorAll("[data-side]").forEach(el => { if (el.dataset.side !== side) el.remove(); });
+  }
+</script>
+</body>
+</html>
