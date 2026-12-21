@@ -13,9 +13,9 @@ All images are in `export/` at Instagram's exact sizes. Send them to your phone 
 Virasat Panjab | ਵਿਰਾਸਤ ਪੰਜਾਬ
 ```
 
-**Bio** (138 of 150 characters):
+**Bio** (141 of 150 characters):
 ```
-Panjabi history you can wear ✦ ਆਪਣੀ ਵਿਰਾਸਤ ਪਹਿਨੋ
+Panjabi history you can wear ✦ ਆਪਣੀ ਵਿਰਾਸਤ ਨਾਲ ਜੁੜੋ
 Sarkar-e-Khalsa polo · brass Nishan pin
 Online only · Order on WhatsApp
 📲 +91 94176 03222
