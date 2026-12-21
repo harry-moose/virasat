@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Virasat Panjab — Instagram kit</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&family=Noto+Serif+Gurmukhi:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     VIRASAT PANJAB — Instagram kit
+     Every piece is drawn at its real pixel size. Open with ?id=<name>
+     to show one piece alone (used to export the PNGs).
+     ============================================================ */
+  :root {
+    --bg: #0b0907; --gold: #c9a050; --gold-hi: #ecd394; --ink: #f0e4cc; --dim: rgba(240,228,204,.7);
+    --foil: linear-gradient(135deg, #8a6424, #ecd08a 35%, #b8893a 55%, #f5df9e 75%, #94692a);
+    --jali: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23c99a45' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M22 4L27 17L40 22L27 27L22 40L17 27L4 22L17 17Z'/%3E%3Ccircle cx='22' cy='22' r='4'/%3E%3Cpath d='M0 0L8 8M44 0L36 8M0 44L8 36M44 44L36 36'/%3E%3C/g%3E%3C/svg%3E");
+    --merlon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 22'%3E%3Cpath d='M5 22V10Q19-3 33 10V22Z' fill='%23b8893a'/%3E%3C/svg%3E");
+    --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 125V48C0 22 32 10 50 0C68 10 100 22 100 48V125Z'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #2a2622; font-family: "Inter", sans-serif; color: var(--ink); }
+  .sheet { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; align-items: flex-start; }
+  .sheet > figure { display: grid; gap: 10px; }
+  .sheet figcaption { font: 500 13px "Inter", sans-serif; color: #b9afa2; letter-spacing: .08em; }
+  .preview { transform: scale(.32); transform-origin: top left; }
+
+  .art { position: relative; overflow: hidden; background: var(--bg); color: var(--ink); }
+  .post { width: 1080px; height: 1350px; }
+  .story, .hl { width: 1080px; height: 1920px; }
+  .dp { width: 1080px; height: 1080px; }
+  .jali::before { content: ""; position: absolute; inset: 0; background: var(--jali); background-size: 66px; pointer-events: none; }
+
+  /* shared pieces */
+  .frame { position: absolute; inset: 34px; border: 2px solid rgba(201,160,80,.75); pointer-events: none; z-index: 5; }
+  .frame::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(201,160,80,.35); }
+  .wall { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; z-index: 6;
+    background: linear-gradient(#b8893a, #b8893a) 0 22px / 100% 42px no-repeat, var(--merlon) repeat-x 0 0 / 38px 22px; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 84px; z-index: 6; text-align: center;
+    font: 500 19px "Cinzel", serif; letter-spacing: .22em; color: var(--gold); }
+  .eyebrow { font: 500 22px "Cinzel", serif; letter-spacing: .32em; color: var(--gold); text-transform: uppercase; }
+  .title { font-family: "Fraunces", serif; font-weight: 300; color: var(--ink); letter-spacing: -.01em; line-height: 1.04; }
+  .pa { font-family: "Noto Serif Gurmukhi", serif; color: var(--gold); font-weight: 600; }
+  .center { position: absolute; left: 0; right: 0; text-align: center; z-index: 6; }
+  .ornament { display: block; width: 220px; height: 22px; margin: 0 auto; }
+  .price { display: inline-block; padding: 14px 34px; font: 700 28px "Cinzel", serif; letter-spacing: .16em; color: #1d1208; background: var(--foil); }
+  .archbox { position: absolute; left: 50%; transform: translateX(-50%); z-index: 2; }
+  .archbox .ph { position: absolute; inset: 0; -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; background-size: cover; background-position: center; }
+  .archbox svg { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 14px); overflow: visible; }
+
+  /* ---------- PROFILE PICTURES ---------- */
+  #dp-pin { background: #0b0907 url("../../images/products/pin-velvet.jpg") 50.5% 50% / 122% auto no-repeat; }
+  #dp-logo { background: radial-gradient(circle at 50% 45%, #1d150d, #0b0907 70%); }
+
+  /* ---------- POSTS ---------- */
+  #post-1 { background: #0b0907 url("../../images/products/pin-velvet.jpg") 50% 46% / cover no-repeat; }
+  #post-1 .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,6,4,.95) 0%, rgba(8,6,4,.6) 26%, rgba(8,6,4,0) 46%), linear-gradient(to bottom, rgba(8,6,4,.6), rgba(8,6,4,0) 18%); }
+
+  .steps { position: absolute; left: 120px; right: 120px; top: 520px; z-index: 6; display: grid; gap: 46px; }
+  .step { display: grid; grid-template-columns: 96px 1fr; gap: 28px; align-items: center; }
+  .step b { width: 96px; height: 96px; display: grid; place-items: center; font: 700 44px "Cinzel", serif; color: #1d1208; background: var(--foil); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .step p { font: 400 34px/1.35 "Inter", sans-serif; color: var(--ink); }
+  .step p small { display: block; font: 600 26px "Noto Serif Gurmukhi", serif; color: var(--gold); margin-top: 4px; }
+  .qrtile { width: 200px; padding: 12px; background: var(--foil); box-shadow: 0 0 0 6px var(--bg), 0 0 0 8px rgba(201,160,80,.6); }
+  .qrtile img { display: block; width: 100%; }
+
+  /* ---------- HIGHLIGHT COVERS ---------- */
+  .hl { background: radial-gradient(circle at 50% 50%, #1d150d 0, #0b0907 520px); }
+  .hl .ring { position: absolute; left: 50%; top: 50%; width: 760px; height: 760px; transform: translate(-50%, -50%); border-radius: 50%; border: 6px solid #c9a050; box-shadow: inset 0 0 0 18px #0b0907, inset 0 0 0 21px rgba(201,160,80,.45); }
+  .hl svg { position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; transform: translate(-50%, -50%); overflow: visible; }
+
+  body.one { background: transparent; }
+  body.one .sheet { padding: 0; display: block; }
+  body.one .sheet > figure { display: none; }
+  body.one .sheet > figure.show { display: block; }
+  body.one figcaption { display: none; }
+  body.one .preview { transform: none; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ============ PROFILE PICTURE A: the pin ============ -->
+  <figure data-id="dp-pin"><div class="preview" style="width:346px;height:346px"><div class="art dp" id="dp-pin"></div></div><figcaption>DP option A — the pin</figcaption></figure>
+
+  <!-- ============ PROFILE PICTURE B: drawn logo ============ -->
+  <figure data-id="dp-logo"><div class="preview" style="width:346px;height:346px"><div class="art dp" id="dp-logo">
+    <svg viewBox="0 0 1080 1080" style="position:absolute;inset:0">
+      <defs><linearGradient id="f1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6424"/><stop offset=".3" stop-color="#ecd08a"/><stop offset=".55" stop-color="#b8893a"/><stop offset=".78" stop-color="#f5df9e"/><stop offset="1" stop-color="#94692a"/></linearGradient></defs>
+      <circle cx="540" cy="540" r="430" fill="none" stroke="url(#f1)" stroke-width="7"/>
+      <circle cx="540" cy="540" r="405" fill="none" stroke="#c9a050" stroke-opacity=".4" stroke-width="2"/>
+      <g transform="translate(300 250) scale(2.05)">
+        <rect x="0" y="8" width="11" height="270" rx="5" fill="url(#f1)"/>
+        <path d="M5.5 -18L15 4L5.5 13L-4 4Z" fill="url(#f1)"/>
+        <path d="M11 24C64 12 118 50 236 92C118 112 64 168 11 164Z" fill="url(#f1)"/>
+        <path d="M11 24C17 23 22 23 26 23V164.6C21 164.3 16 164 11 164Z" fill="#0b0907" opacity=".45"/>
+        <text x="96" y="122" text-anchor="middle" font-family="Noto Serif Gurmukhi, serif" font-weight="800" font-size="78" fill="#0b0907" transform="rotate(6 96 100)">ਵ</text>
+      </g>
+    </svg>
+  </div></div><figcaption>DP option B — drawn Nishan logo</figcaption></figure>
+
+  <!-- ============ POST 1: intro ============ -->
+  <figure data-id="post-1"><div class="preview" style="width:346px;height:432px"><div class="art post" id="post-1">
+    <div class="shade"></div><div class="frame"></div>
+    <div class="center" style="top:96px"><p class="pa" style="font-size:40px">ਵਿਰਾਸਤ ਪੰਜਾਬ</p></div>
+    <div class="center" style="top:1000px">
+      <p style="font:700 86px 'Cinzel',serif;letter-spacing:.24em;padding-left:.24em;color:#ecd394">VIRASAT</p>
+      <p style="font:700 40px 'Cinzel',serif;letter-spacing:.62em;padding-left:.62em;color:#c9a050;margin-top:8px">PANJAB</p>
+      <p style="font:500 22px 'Cinzel',serif;letter-spacing:.4em;padding-left:.4em;color:var(--dim);margin-top:26px">WEAR YOUR HERITAGE</p>
+    </div>
+    <div class="wall"></div>
+  </div></div><figcaption>Post 1 — introduction</figcaption></figure>
+
+  <!-- ============ POST 2: polo front ============ -->
+  <figure data-id="post-2"><div class="preview" style="width:346px;height:432px"><div class="art post jali" id="post-2">
+    <div class="frame"></div>
+    <div class="center" style="top:96px"><p class="eyebrow">New · ਨਵਾਂ</p></div>
+    <div class="archbox" style="top:156px;width:560px;height:720px"><div class="ph" style="background-image:url('../../images/products/polo-1-front.jpg');background-position:50% 18%"></div>
+      <svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 125V48C0 22 32 10 50 0C68 10 100 22 100 48V125" fill="none" stroke="#c9a050" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="center" style="top:912px">
+      <p class="title" style="font-size:66px">Sarkar-e-Khalsa Polo</p>
+      <p class="pa" style="font-size:30px;margin-top:10px">ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ</p>
+      <p style="font:400 27px 'Inter',sans-serif;color:var(--dim);margin:18px 0 26px">Navy piqué · yellow tipping · sizes 26 – 44</p>
+      <span class="price">FROM ₹600</span>
+    </div>
+    <div class="wall"></div>
+  </div></div><figcaption>Post 2 — the polo</figcaption></figure>
+
+  <!-- ============ POST 3: polo back / map ============ -->
+  <figure data-id="post-3"><div class="preview" style="width:346px;height:432px"><div class="art post jali" id="post-3">
+    <div class="frame"></div>
+    <div class="center" style="top:96px"><p class="eyebrow">1799 – 1849</p></div>
+    <div class="archbox" style="top:156px;width:560px;height:720px"><div class="ph" style="background-image:url('../../images/products/polo-2-back.jpg');background-position:50% 40%"></div>
+      <svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 125V48C0 22 32 10 50 0C68 10 100 22 100 48V125" fill="none" stroke="#c9a050" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="center" style="top:912px">
+      <p class="title" style="font-size:60px">The Kingdom of Lahore,<br><em style="font-style:italic;color:#ecd394">on your back.</em></p>
+      <p style="font:400 27px 'Inter',sans-serif;color:var(--dim);margin-top:22px">The map of the Sarkar-e-Khalsa, printed on our polo.</p>
+    </div>
+    <div class="wall"></div>
+  </div></div><figcaption>Post 3 — the map on the back</figcaption></figure>
+
+  <!-- ============ POST 4: pin ============ -->
+  <figure data-id="post-4"><div class="preview" style="width:346px;height:432px"><div class="art post jali" id="post-4">
+    <div class="frame"></div>
+    <div class="center" style="top:96px"><p class="eyebrow">New · ਨਵਾਂ</p></div>
+    <div class="archbox" style="top:156px;width:560px;height:720px"><div class="ph" style="background-image:url('../../images/products/pin-velvet.jpg');background-size:150% auto;background-position:50.5% 50%"></div>
+      <svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M0 125V48C0 22 32 10 50 0C68 10 100 22 100 48V125" fill="none" stroke="#c9a050" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="center" style="top:912px">
+      <p class="title" style="font-size:66px">Nishan Pin</p>
+      <p class="pa" style="font-size:30px;margin-top:10px">ਨਿਸ਼ਾਨ</p>
+      <p style="font:400 27px 'Inter',sans-serif;color:var(--dim);margin:18px 0 26px">Pure brass · engraved Sarkar-e-Khalsa flag</p>
+      <span class="price">₹200</span>
+    </div>
+    <div class="wall"></div>
+  </div></div><figcaption>Post 4 — the pin</figcaption></figure>
+
+  <!-- ============ POST 5: history ============ -->
+  <figure data-id="post-5"><div class="preview" style="width:346px;height:432px"><div class="art post jali" id="post-5">
+    <div class="frame"></div>
+    <div class="center" style="top:104px">
+      <p class="eyebrow">History · ਇਤਿਹਾਸ</p>
+      <p class="title" style="font-size:64px;margin-top:20px">Sarkar-e-Khalsa</p>
+      <p class="pa" style="font-size:32px;margin-top:8px">ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ · 1799 – 1849</p>
+    </div>
+    <img src="assets/map.jpg" alt="" style="position:absolute;left:90px;top:390px;width:900px;z-index:2;box-shadow:0 0 0 2px rgba(201,160,80,.6), 0 0 0 10px #0b0907, 0 0 0 11px rgba(201,160,80,.3)">
+    <div class="center" style="top:1172px"><p style="font:400 27px/1.4 'Inter',sans-serif;color:var(--dim)">From the Khyber Pass to Tibet. Explore the map at <b style="color:#ecd394;font-weight:500">virasatpanjab.com</b></p></div>
+    <div class="wall"></div>
+  </div></div><figcaption>Post 5 — history / the map</figcaption></figure>
+
+  <!-- ============ POST 6: how to order ============ -->
+  <figure data-id="post-6"><div class="preview" style="width:346px;height:432px"><div class="art post jali" id="post-6">
+    <div class="frame"></div>
+    <div class="center" style="top:120px">
+      <p class="eyebrow">How to order · ਆਰਡਰ ਕਿਵੇਂ ਕਰੀਏ</p>
+      <p class="title" style="font-size:78px;margin-top:26px">Order on WhatsApp</p>
+      <svg class="ornament" viewBox="0 0 132 14" style="margin-top:28px"><g fill="#c9a050"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="#c9a050" stroke-opacity=".6"/></svg>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><p>Pick your design on virasatpanjab.com<small>ਵੈੱਬਸਾਈਟ ਤੋਂ ਡਿਜ਼ਾਈਨ ਚੁਣੋ</small></p></div>
+      <div class="step"><b>2</b><p>Message us the design and your size<small>ਡਿਜ਼ਾਈਨ ਅਤੇ ਸਾਈਜ਼ ਸਾਨੂੰ ਭੇਜੋ</small></p></div>
+      <div class="step"><b>3</b><p>We confirm the price and delivery<small>ਅਸੀਂ ਕੀਮਤ ਅਤੇ ਡਿਲਿਵਰੀ ਦੱਸਾਂਗੇ</small></p></div>
+    </div>
+    <div class="center" style="top:1048px;display:flex;align-items:center;justify-content:center;gap:44px">
+      <div class="qrtile" style="width:150px;padding:9px"><img src="../../print/qr-site.svg" alt=""></div>
+      <div style="text-align:left"><p style="font:500 20px 'Cinzel',serif;letter-spacing:.24em;color:var(--gold)">WHATSAPP</p><p style="font:600 44px 'Inter',sans-serif;color:#ecd394;margin-top:4px">+91 94176 03222</p></div>
+    </div>
+    <div class="wall"></div>
+  </div></div><figcaption>Post 6 — how to order</figcaption></figure>
+
+  <!-- ============ STORY 1: polo ============ -->
+  <figure data-id="story-1"><div class="preview" style="width:346px;height:615px"><div class="art story" id="story-1" style="background:#0b0907 url('../../images/products/polo-2-back.jpg') 50% 30% / cover no-repeat">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(8,6,4,.97) 0%, rgba(8,6,4,.82) 34%, rgba(8,6,4,0) 56%)"></div>
+    <div class="center" style="top:1250px">
+      <p class="eyebrow" style="font-size:26px;margin-bottom:22px">New drop · ਨਵਾਂ</p>
+      <p class="title" style="font-size:84px">Sarkar-e-Khalsa Polo</p>
+      <p class="pa" style="font-size:36px;margin-top:12px">ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ · 1799 – 1849</p>
+      <p style="margin-top:40px"><span class="price" style="font-size:34px">FROM ₹600</span></p>
+      <p style="font:500 30px 'Inter',sans-serif;color:var(--dim);margin-top:40px">Order on WhatsApp · +91 94176 03222</p>
+    </div>
+    <div class="wall"></div>
+  </div></div><figcaption>Story 1 — polo</figcaption></figure>
+
+  <!-- ============ STORY 2: pin ============ -->
+  <figure data-id="story-2"><div class="preview" style="width:346px;height:615px"><div class="art story" id="story-2" style="background:#0b0907 url('../../images/products/pin-velvet.jpg') 50.5% 40% / auto 128% no-repeat">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(8,6,4,.96) 0%, rgba(8,6,4,.6) 30%, rgba(8,6,4,0) 50%)"></div>
+    <div class="center" style="top:150px"><p class="eyebrow" style="font-size:26px">New · ਨਵਾਂ</p></div>
+    <div class="center" style="top:1300px">
+      <p class="title" style="font-size:96px">Nishan Pin</p>
+      <p style="font:400 32px 'Inter',sans-serif;color:var(--dim);margin-top:16px">Pure brass · engraved Sarkar-e-Khalsa flag</p>
+      <p style="margin-top:40px"><span class="price" style="font-size:34px">₹200</span></p>
+      <p style="font:500 30px 'Inter',sans-serif;color:var(--dim);margin-top:40px">Order on WhatsApp · +91 94176 03222</p>
+    </div>
+    <div class="wall"></div>
+  </div></div><figcaption>Story 2 — pin</figcaption></figure>
+
+  <!-- ============ HIGHLIGHT COVERS ============ -->
+  <figure data-id="hl-polo"><div class="preview" style="width:346px;height:615px"><div class="art hl" id="hl-polo"><div class="ring"></div>
+    <svg viewBox="0 0 200 200"><path d="M70 30L40 42 14 70 34 92 50 82V176H150V82L166 92 186 70 160 42 130 30Q100 58 70 30Z" fill="none" stroke="#e8cc85" stroke-width="7" stroke-linejoin="round"/><path d="M70 30Q100 58 130 30" fill="none" stroke="#e8cc85" stroke-width="7"/><path d="M92 46V78" stroke="#e8cc85" stroke-width="5"/><path d="M118 96L136 102 118 108Z" fill="#e8cc85"/></svg>
+  </div></div><figcaption>Highlight — Polo</figcaption></figure>
+
+  <figure data-id="hl-pin"><div class="preview" style="width:346px;height:615px"><div class="art hl" id="hl-pin"><div class="ring"></div>
+    <svg viewBox="0 0 200 200"><rect x="40" y="20" width="9" height="170" rx="4" fill="#e8cc85"/><path d="M49 34C88 26 120 52 180 76C120 92 88 124 49 120Z" fill="#e8cc85"/></svg>
+  </div></div><figcaption>Highlight — Pin</figcaption></figure>
+
+  <figure data-id="hl-history"><div class="preview" style="width:346px;height:615px"><div class="art hl" id="hl-history"><div class="ring"></div>
+    <svg viewBox="0 0 200 200"><path d="M20 46L72 28 128 46 180 28V156L128 174 72 156 20 174Z" fill="none" stroke="#e8cc85" stroke-width="7" stroke-linejoin="round"/><path d="M72 28V156M128 46V174" stroke="#e8cc85" stroke-width="5"/><path d="M36 120C60 96 84 118 100 92S150 76 166 60" fill="none" stroke="#e8cc85" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/></svg>
+  </div></div><figcaption>Highlight — History</figcaption></figure>
+
+  <figure data-id="hl-order"><div class="preview" style="width:346px;height:615px"><div class="art hl" id="hl-order"><div class="ring"></div>
+    <svg viewBox="0 0 200 200"><path d="M100 22C56 22 22 54 22 94C22 110 28 125 38 137L30 176 70 162C79 165 90 167 100 167C144 167 178 134 178 94S144 22 100 22Z" fill="none" stroke="#e8cc85" stroke-width="7" stroke-linejoin="round"/><circle cx="66" cy="94" r="8" fill="#e8cc85"/><circle cx="100" cy="94" r="8" fill="#e8cc85"/><circle cx="134" cy="94" r="8" fill="#e8cc85"/></svg>
+  </div></div><figcaption>Highlight — Order</figcaption></figure>
+
+  <figure data-id="hl-about"><div class="preview" style="width:346px;height:615px"><div class="art hl" id="hl-about"><div class="ring"></div>
+    <svg viewBox="0 0 200 200"><text x="100" y="142" text-anchor="middle" font-family="Noto Serif Gurmukhi, serif" font-weight="800" font-size="130" fill="#e8cc85">ਵ</text></svg>
+  </div></div><figcaption>Highlight — About</figcaption></figure>
+
+</div>
+<script>
+  const id = new URLSearchParams(location.search).get("id");
+  if (id) { document.body.classList.add("one"); document.querySelector(`figure[data-id="${id}"]`).classList.add("show"); }
+</script>
+</body>
+</html>
