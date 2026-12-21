@@ -348,7 +348,7 @@ em { font-style: italic; color: var(--gold); }
 .modal-art svg, .modal-art img { width: 86%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
 /* real product photos: fill the niche / modal instead of floating like a drawing */
 .card-art.photo { padding-top: 0; }
-.card-art.photo > img { width: 100%; height: 100%; object-fit: contain; transform: scale(.92); transform-origin: 50% 60%; filter: none; transition: transform .7s var(--ease); }
+.card-art.photo > img { width: 100%; height: 100%; object-fit: contain; transform: scale(.92); transform-origin: 50% 50%; filter: none; transition: transform .7s var(--ease); }
 .card:hover .card-art.photo > img { transform: scale(.96); }
 .modal-art.photo { display: flex; flex-direction: column; gap: 10px; padding: 14px; place-items: stretch; background: var(--bg); }
 .modal-art.photo img { width: 100%; filter: none; }
