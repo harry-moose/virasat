@@ -11,8 +11,9 @@
   /* ============================================================
      VIRASAT PANJAB — A4 tri-fold brochure (letter fold)
      Sheet 297 × 210 mm + 3 mm bleed = 303 × 216 mm.
-     OUTSIDE, left → right: fold-in flap (97) | back cover (100) | front cover (100)
-     INSIDE,  left → right: history (100) | polo (100) | pin (97)
+     Three equal panels of 99 mm (Vistaprint A4 tri-fold); folds at 99 and 198 mm.
+     OUTSIDE, left → right: fold-in flap | back cover | front cover
+     INSIDE,  left → right: history | polo | pin
      Keep text 6 mm from the trim and from every fold.
      ============================================================ */
   :root { --bg: #0b0907; --bg2: #120e0a; --gold: #c9a050; --hi: #ecd394; --ink: #f0e4cc; --dim: rgba(240,228,204,.72); --line: rgba(201,160,80,.35);
@@ -94,7 +95,7 @@
   <p class="label">Outside — flap · back cover · front cover</p>
   <div class="sheet">
     <!-- fold-in flap: our story -->
-    <section class="panel" style="left:0;width:100mm">
+    <section class="panel" style="left:0;width:102mm">
       <div class="in" style="left:12mm;right:8mm">
         <p class="eyebrow">Our story · ਸਾਡੀ ਕਹਾਣੀ</p>
         <p class="h" style="font-size:10.5mm;margin-top:6mm">Made for those who carry Panjab with them.</p>
@@ -110,7 +111,7 @@
     </section>
 
     <!-- back cover: order + contact -->
-    <section class="panel" style="left:100mm;width:100mm">
+    <section class="panel" style="left:102mm;width:99mm">
       <div class="in">
         <p class="eyebrow">How to order · ਆਰਡਰ ਕਿਵੇਂ ਕਰੀਏ</p>
         <p class="h" style="font-size:10.5mm;margin-top:6mm">Order on WhatsApp</p>
@@ -133,7 +134,7 @@
     </section>
 
     <!-- front cover -->
-    <section class="panel cover" style="left:200mm;width:103mm">
+    <section class="panel cover" style="left:201mm;width:102mm">
       <div class="in" style="z-index:2;top:12mm;left:9mm;right:12mm;text-align:center">
         <p class="pa" style="font-size:4.6mm">ਵਿਰਾਸਤ ਪੰਜਾਬ</p>
       </div>
@@ -145,7 +146,7 @@
       </div>
       <div class="wall"></div>
     </section>
-    <div class="fold" style="left:100mm"></div><div class="fold" style="left:200mm"></div>
+    <div class="fold" style="left:102mm"></div><div class="fold" style="left:201mm"></div>
   </div>
   </div>
 
@@ -154,7 +155,7 @@
   <p class="label">Inside — history · polo · pin</p>
   <div class="sheet">
     <!-- history -->
-    <section class="panel" style="left:0;width:103mm">
+    <section class="panel" style="left:0;width:102mm">
       <div class="in" style="left:12mm;right:9mm">
         <p class="eyebrow">History · ਇਤਿਹਾਸ</p>
         <p class="h" style="font-size:11mm;margin-top:6mm">Sarkar-e-Khalsa</p>
@@ -168,7 +169,7 @@
     </section>
 
     <!-- polo -->
-    <section class="panel" style="left:103mm;width:100mm">
+    <section class="panel" style="left:102mm;width:99mm">
       <div class="in">
         <p class="eyebrow">New · ਨਵਾਂ</p>
         <p class="h" style="font-size:9.6mm;margin-top:6mm">Sarkar-e-Khalsa Polo</p>
@@ -188,7 +189,7 @@
     </section>
 
     <!-- pin -->
-    <section class="panel" style="left:203mm;width:100mm">
+    <section class="panel" style="left:201mm;width:102mm">
       <div class="in" style="right:12mm">
         <p class="eyebrow">New · ਨਵਾਂ</p>
         <p class="h" style="font-size:9.6mm;margin-top:6mm">Nishan Pin</p>
@@ -202,11 +203,11 @@
       </div>
       <div class="wall"></div>
     </section>
-    <div class="fold" style="left:103mm"></div><div class="fold" style="left:203mm"></div>
+    <div class="fold" style="left:102mm"></div><div class="fold" style="left:201mm"></div>
   </div>
   </div>
 
-  <p class="note">Pink = trim line · blue dashed = folds. Print double-sided on A4, flip on the long edge. The fold-in flap (left of the outside) is 3 mm narrower so it tucks in cleanly. Guides are not printed.</p>
+  <p class="note">Pink = trim line · blue dashed = folds. Print double-sided on A4, flip on the long edge. Three equal 99 mm panels (Vistaprint A4 tri-fold, 29.7 × 21 cm). Guides are not printed.</p>
 </div>
 <script>
   // ?png=outside|inside → one side alone, for exporting as an image
