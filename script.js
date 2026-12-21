@@ -3,7 +3,7 @@
    ============================================================ */
 
 // Your WhatsApp number with country code, digits only (e.g. "919876543210")
-const WHATSAPP_NUMBER = "910000000000";
+const WHATSAPP_NUMBER = "919417603222";
 
 // Products. To add one, copy a block and change it.
 // When you have real photos, add  image: "images/your-photo.jpg"  and it will be used instead of the drawing.

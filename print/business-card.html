@@ -15,7 +15,7 @@
        Keep text inside the safe area (4 mm in from the trim).
 
        TO EDIT YOUR DETAILS: change the text in the two .back cards below
-       (name, WhatsApp, Instagram, shop address). Then export the PDFs again.
+       (phone, Instagram). Then export the PDFs again.
        ============================================================ */
     :root { --bleed: 3mm; --w: 95mm; --h: 57mm; }
     .night { --bg: #100c08; --bg2: #18110b; --wall: #1f160e; --ink: #f0e4cc; --dim: rgba(240,228,204,.66); --gold: #c99a45; --gold-hi: #e6c27a; --line: rgba(201,154,69,.35); --tile: #f3eadb; }
@@ -117,7 +117,7 @@
     .pin2 { background: #0b0907 url("pin-velvet.jpg") 50% 59% / 100% auto no-repeat; }
     .pin2::before { display: none; }
     .pin2 .pw, .pin2 .pt, .pin2 .corner, .pin2 .contact, .pin2 .qr2 { position: absolute; z-index: 2; }
-    .pin2 .pw { left: 0; right: 0; top: 41.4mm; text-align: center; font-family: "Cinzel", serif; font-weight: 700; font-size: 3.6mm; letter-spacing: .44em; padding-left: .44em; color: #e8cc85; }
+    .pin2 .pw { left: 0; right: 0; top: 41.6mm; text-align: center; font-family: "Cinzel", serif; font-weight: 700; font-size: 3.1mm; letter-spacing: .3em; padding-left: .3em; color: #e8cc85; white-space: nowrap; }
     .pin2 .pt { left: 0; right: 0; top: 46mm; text-align: center; font-family: "Cinzel", serif; font-weight: 500; font-size: 1.5mm; letter-spacing: .36em; padding-left: .36em; color: #c9a050; }
     .pin2 .corner { right: 7.5mm; top: 7mm; font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 2.4mm; color: #c9a050; }
     .pin2 .contact { left: 7.5mm; bottom: 7mm; display: grid; gap: .9mm; }
@@ -130,7 +130,7 @@
     .pin2 .qr2 p { margin-top: 1.4mm; font: 500 1.2mm "Cinzel", serif; letter-spacing: .18em; color: #c9a050; white-space: nowrap; }
     .pin2.pa .pw { font-family: "Noto Serif Gurmukhi", serif; font-weight: 800; font-size: 4.6mm; letter-spacing: 0; padding-left: 0; top: 40.2mm; }
     .pin2.pa .pt { font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; font-size: 1.95mm; letter-spacing: 0; padding-left: 0; top: 46.2mm; }
-    .pin2.pa .corner { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.9mm; letter-spacing: .3em; top: 7.4mm; }
+    .pin2.pa .corner { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.7mm; letter-spacing: .26em; top: 7.4mm; }
     .pin2.pa .contact span, .pin2.pa .qr2 p { font-family: "Noto Serif Gurmukhi", serif; font-weight: 600; letter-spacing: 0; font-size: 1.6mm; }
     /* ---------- preview page ---------- */
     .sheet { padding: 40px; display: grid; gap: 44px; justify-content: center; }
@@ -197,10 +197,10 @@
 
     <template id="pin-en">
       <div class="card pin2 en">
-        <p class="corner">ਵਿਰਾਸਤ</p>
-        <p class="pw">VIRASAT</p>
+        <p class="corner">ਵਿਰਾਸਤ ਪੰਜਾਬ</p>
+        <p class="pw">VIRASAT PANJAB</p>
         <p class="pt">WEAR YOUR HERITAGE</p>
-        <div class="contact"><div><span>WHATSAPP</span><strong>+91 00000 00000</strong></div><div><span>INSTAGRAM</span><strong>@virasat</strong></div><div><span>WEB</span><strong>virasatpanjab.com</strong></div></div>
+        <div class="contact"><div><span>PHONE · WHATSAPP</span><strong>+91 94176 03222</strong></div><div><span>INSTAGRAM</span><strong>@virasat5aab</strong></div><div><span>WEB</span><strong>virasatpanjab.com</strong></div></div>
         <div class="qr2"><div class="t"><img src="qr-site.svg" alt="QR code: virasatpanjab.com"></div><p>SCAN</p></div>
         <div class="safe"></div>
       </div>
@@ -208,10 +208,10 @@
 
     <template id="pin-pa">
       <div class="card pin2 pa">
-        <p class="corner">VIRASAT</p>
-        <p class="pw">ਵਿਰਾਸਤ</p>
+        <p class="corner">VIRASAT PANJAB</p>
+        <p class="pw">ਵਿਰਾਸਤ ਪੰਜਾਬ</p>
         <p class="pt">ਆਪਣੀ ਵਿਰਾਸਤ ਪਹਿਨੋ</p>
-        <div class="contact"><div><span>ਵਟਸਐਪ</span><strong>+91 00000 00000</strong></div><div><span>ਇੰਸਟਾਗ੍ਰਾਮ</span><strong>@virasat</strong></div><div><span>ਵੈੱਬਸਾਈਟ</span><strong>virasatpanjab.com</strong></div></div>
+        <div class="contact"><div><span>ਫ਼ੋਨ · ਵਟਸਐਪ</span><strong>+91 94176 03222</strong></div><div><span>ਇੰਸਟਾਗ੍ਰਾਮ</span><strong>@virasat5aab</strong></div><div><span>ਵੈੱਬਸਾਈਟ</span><strong>virasatpanjab.com</strong></div></div>
         <div class="qr2"><div class="t"><img src="qr-site.svg" alt="QR code: virasatpanjab.com"></div><p>ਸਕੈਨ ਕਰੋ</p></div>
         <div class="safe"></div>
       </div>
@@ -223,7 +223,7 @@
           <p class="brand-big">VIRASAT</p>
           <p class="tagline-s">WEAR YOUR HERITAGE</p>
           <svg class="orn" viewBox="0 0 132 14" aria-hidden="true"><g fill="var(--gold)"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="var(--gold)" stroke-opacity=".6"/></svg>
-          <dl class="rows"><dt>WHATSAPP</dt><dd>+91 00000 00000</dd><dt>INSTAGRAM</dt><dd>@virasat</dd><dt>WEB</dt><dd>virasatpanjab.com</dd></dl>
+          <dl class="rows"><dt>WHATSAPP</dt><dd>+91 94176 03222</dd><dt>INSTAGRAM</dt><dd>@virasat5aab</dd><dt>WEB</dt><dd>virasatpanjab.com</dd></dl>
         </div>
         <div class="gate" aria-hidden="true">
           <svg viewBox="0 0 100 204">
@@ -257,7 +257,7 @@
           <p class="brand-big">ਵਿਰਾਸਤ</p>
           <p class="tagline-s">ਆਪਣੀ ਵਿਰਾਸਤ ਪਹਿਨੋ</p>
           <svg class="orn" viewBox="0 0 132 14" aria-hidden="true"><g fill="var(--gold)"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="var(--gold)" stroke-opacity=".6"/></svg>
-          <dl class="rows"><dt>ਵਟਸਐਪ</dt><dd>+91 00000 00000</dd><dt>ਇੰਸਟਾਗ੍ਰਾਮ</dt><dd>@virasat</dd><dt>ਵੈੱਬਸਾਈਟ</dt><dd>virasatpanjab.com</dd></dl>
+          <dl class="rows"><dt>ਵਟਸਐਪ</dt><dd>+91 94176 03222</dd><dt>ਇੰਸਟਾਗ੍ਰਾਮ</dt><dd>@virasat5aab</dd><dt>ਵੈੱਬਸਾਈਟ</dt><dd>virasatpanjab.com</dd></dl>
         </div>
         <div class="gate" aria-hidden="true">
           <svg viewBox="0 0 100 204">
@@ -333,8 +333,8 @@
           <p class="role">Founder</p>
           <svg class="orn" viewBox="0 0 132 14" aria-hidden="true"><g fill="var(--gold)"><path d="M66 0L73 7L66 14L59 7Z"/><circle cx="50" cy="7" r="2"/><circle cx="82" cy="7" r="2"/></g><path d="M0 7H42M90 7H132" stroke="var(--gold)" stroke-opacity=".6"/></svg>
           <dl class="rows">
-            <dt>WHATSAPP</dt><dd>+91 00000 00000</dd>
-            <dt>INSTAGRAM</dt><dd>@virasat</dd>
+            <dt>WHATSAPP</dt><dd>+91 94176 03222</dd>
+            <dt>INSTAGRAM</dt><dd>@virasat5aab</dd>
             <dt>WEB</dt><dd>virasatpanjab.com</dd>
           </dl>
         </div>
